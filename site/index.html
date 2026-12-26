@@ -3,8 +3,7 @@
 <title>Bulletin d’estimation des risques d’avalanche</title>
 <meta name="description" content="Le risque d'avalanche massif par massif, dans les Alpes, les Pyrénées et en Corse, d'après les bulletins de Météo-France."><style>__CSS__</style></head><body>
 <header><a class="logo" href="#accueil">Risque d'avalanche</a><nav><a href="#accueil" data-p="accueil">Accueil</a><a href="#comprendre" data-p="comprendre">Comprendre</a></nav>
-<div class="sel"><label for="massif">Massif</label><select id="massif"></select></div>
-<div class="sel"><label for="station">Station</label><input id="station" list="stations" placeholder="Ex. Val Thorens" autocomplete="off"><datalist id="stations"></datalist></div></header>
+<form id="recherche" role="search"><input id="station" type="search" list="stations" placeholder="Rechercher une station" aria-label="Rechercher une station" autocomplete="off"><button aria-label="Rechercher"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg></button><datalist id="stations"></datalist><p id="erreur" role="alert" hidden>Aucune station trouvée</p></form></header>
 <main id="main"></main>
 <noscript><p class="page">Cette page a besoin de JavaScript. Consultez les bulletins sur <a href="https://meteofrance.com/meteo-montagne">meteofrance.com</a>.</p></noscript>
 <template id="guide">__GUIDE__</template>

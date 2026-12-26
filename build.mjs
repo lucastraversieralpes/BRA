@@ -77,6 +77,7 @@ massifs.sort((a, b) => ordre.indexOf(a.region) - ordre.indexOf(b.region) || a.id
 
 let html = await lire('site/index.html');
 for (const [k, f] of [['__CSS__', 'style.css'], ['__APP__', 'app.js'], ['__GUIDE__', 'guide.html']]) { const t = await lire('site/' + f); html = html.replace(k, () => t); }
+html = html.replace('__FONT__', (await readFile(new URL('site/figtree.woff2', here))).toString('base64'));
 html = html.replace('__DATA__', () => JSON.stringify({ genere: new Date().toISOString(), france, massifs }).replace(/</g, '\\u003c'));
 await writeFile(new URL('index.html', out), html);
 console.log(`${ok}/${massifs.length} bulletins, ${massifs.filter(m => m.pdf).length} PDF`);
