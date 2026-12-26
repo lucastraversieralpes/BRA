@@ -16,34 +16,33 @@ const losange=n=>`<rect x="7" y="7" width="26" height="26" rx="4" transform="rot
 const S={1:'<path d="M24 6v36M8.500 15l31 18M39.500 15l-31 18M19 9l5 5 5-5M19 39l5-5 5 5"/>',2:'<path d="M5 14h22a5 5 0 1 0-5-5M5 21h32a5 5 0 1 1-5 5M5 28h12M4 42l14-9 12 2 14 7Z"/>',3:'<path d="M5 12l38 9M5 34l38 9M5 12v22M43 21v22"/><path d="M5 22l38 9" stroke-dasharray="3 4" stroke-width="5"/>',4:'<path d="M15 6c5 7 7 10 7 14a7 7 0 0 1-14 0c0-4 2-7 7-14ZM34 16c4 6 6 8 6 12a6 6 0 0 1-12 0c0-4 2-6 6-12ZM5 42h38"/>',5:'<path d="M5 10l38 30M10 6l10 8-3 6 8 6M27 20l12 10M20 40l9 2-2-9"/>',6:'<path d="M4 40 17 18l6 8 7-12 14 26ZM14 8h.1M24 6h.1M34 8h.1"/>'};
 const sat=(n,t=48)=>`<svg class="sat" width="${t}" height="${t}" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${S[n]}</svg>`;
 /* Carte de France, avec zoom par chaîne. --u = unités SVG par pixel, pour garder textes et pictos à taille constante. */
-const ZONES={france:['France',null],alpes:['Alpes'],pyrenees:['Pyrénées'],corse:['Corse']};
-let zone='france',anim=0;
-const boite=z=>{const f=D.france;if(z==='france')return [0,0,1000,f.h];const c=$('carte'),r=c?c.clientHeight/c.clientWidth:1,q=[[1e9,1e9],[-1e9,-1e9]];
+const ZONES={alpes:['Alpes'],pyrenees:['Pyrénées'],corse:['Corse']};
+let zone='alpes',anim=0;
+const boite=z=>{const c=$('carte'),r=c?c.clientHeight/c.clientWidth:1,q=[[1e9,1e9],[-1e9,-1e9]];
   for(const m of D.massifs)if(m.carte===z)for(const [,x,y] of m.d.matchAll(/([\d.]+) ([\d.]+)/g)){q[0][0]=Math.min(q[0][0],x);q[0][1]=Math.min(q[0][1],y);q[1][0]=Math.max(q[1][0],x);q[1][1]=Math.max(q[1][1],y)}
   let w=(q[1][0]-q[0][0])*1.14,h=(q[1][1]-q[0][1])*1.14;const cx=(q[0][0]+q[1][0])/2,cy=(q[0][1]+q[1][1])/2;if(h/w<r)h=w*r;else w=h/r;return [cx-w/2,cy-h/2,w,h]};
 const fourchette=z=>{const n=D.massifs.filter(m=>m.carte===z).map(niv).filter(Boolean),a=Math.min(...n),b=Math.max(...n);return n.length?(a===b?`risque ${a}`:`risque ${a} à ${b}`):'non communiqué'};
-const carte=()=>`<div class="zones" role="group" aria-label="Zoom de la carte">${Object.entries(ZONES).map(([k,[n]])=>`<button data-z="${k}">${n}</button>`).join('')}</div>
-<svg id="carte" viewBox="0 0 1000 ${D.france.h}" role="group" aria-label="Carte de France des massifs"><path class="fr" d="${D.france.d}"/>
+const carte=()=>`<div class="zones" role="group" aria-label="Zoom de la carte">${Object.entries(ZONES).map(([k,[n]])=>`<button data-z="${k}"><b>${n}</b> <span>${fourchette(k)}</span></button>`).join('')}</div>
+<svg id="carte" viewBox="0 0 1000 ${D.france.h}" role="group" aria-label="Carte des massifs"><path class="fr" d="${D.france.d}"/>
 ${D.massifs.map(m=>`<a href="#${slug(m.nom)}" data-c="${m.carte}" data-id="${m.id}" aria-label="${esc(m.nom)}, risque ${niv(m)||'non communiqué'}"><path d="${m.d}" fill="${COUL[niv(m)]}"/></a>`).join('')}
 ${D.france.villes.map(([n,x,y,z])=>`<g class="ville v-${z}" transform="translate(${x} ${y})"><g class="k"><circle r="3"/><text x="${z==='alpes'&&n!=='Briançon'&&n!=='Nice'?'-7" text-anchor="end':7}" y="5">${n}</text></g></g>`).join('')}
 ${D.massifs.map(m=>`<g class="et e-${m.carte}" transform="translate(${m.c[0]} ${m.c[1]})"><g class="k"><g transform="scale(.75) translate(-20 -20)">${losange(niv(m))}</g></g></g>`).join('')}
-${[['alpes',985,430,'end'],['pyrenees',330,868,'middle'],['corse',930,820,'end']].map(([z,x,y,a])=>`<g class="chaine" data-z="${z}" transform="translate(${x} ${y})"><g class="k"><text text-anchor="${a}"><tspan>${ZONES[z][0]}</tspan><tspan x="0" dy="18" class="ri">${fourchette(z)}</tspan></text></g></g>`).join('')}</svg>
+</svg>
 <p class="survol" id="survol" aria-live="polite"></p>`;
 const mesure=b=>{const c=$('carte');c.setAttribute('viewBox',b.join(' '));c.style.setProperty('--u',b[2]/c.clientWidth)};
 function zoom(z,direct){const c=$('carte');if(!c)return;zone=z;c.dataset.zone=z;document.querySelectorAll('.zones button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===z));
-  $('survol').textContent=z==='france'?'Choisissez une chaîne de montagnes pour voir ses massifs.':'Choisissez un massif pour lire son bulletin.';
+  $('survol').textContent='Choisissez un massif pour lire son bulletin.';
   cancelAnimationFrame(anim);const A=c.getAttribute('viewBox').split(' ').map(Number),B=boite(z),t0=performance.now();
   if(direct||matchMedia('(prefers-reduced-motion:reduce)').matches)return mesure(B);
   const pas=t=>{const k=Math.min(1,Math.max(0,(t-t0)/450)),e=k*k*(3-2*k);mesure(A.map((a,i)=>a+(B[i]-a)*e));if(k<1)anim=requestAnimationFrame(pas)};anim=requestAnimationFrame(pas)}
-document.addEventListener('click',e=>{const b=e.target.closest('.zones button,.chaine');if(b)return zoom(b.dataset.z);const a=e.target.closest('#carte a');if(a&&zone!==a.dataset.c){e.preventDefault();zoom(a.dataset.c)}});
-for(const t of ['pointerover','focusin'])document.addEventListener(t,e=>{const a=e.target.closest?.('#carte a');if(a&&zone!=='france'){const m=D.massifs.find(x=>x.id===+a.dataset.id),n=niv(m);$('survol').textContent=`${m.nom} : ${n?`risque ${n}, ${NOMS[n].toLowerCase()}`:'non communiqué'}`}});
+document.addEventListener('click',e=>{const b=e.target.closest('.zones button');if(b)return zoom(b.dataset.z);const a=e.target.closest('#carte a');if(a&&zone!==a.dataset.c){e.preventDefault();zoom(a.dataset.c)}});
+for(const t of ['pointerover','focusin'])document.addEventListener(t,e=>{const a=e.target.closest?.('#carte a');if(a){const m=D.massifs.find(x=>x.id===+a.dataset.id),n=niv(m);$('survol').textContent=`${m.nom} : ${n?`risque ${n}, ${NOMS[n].toLowerCase()}`:'non communiqué'}`}});
 addEventListener('resize',()=>$('carte')&&zoom(zone,1));
 const echelle=()=>{const c=compte();return `<section class="ech"><h2>L'échelle de risque</h2><ol>${[5,4,3,2,1].map(n=>`<li>${picto(n,58)}<div><b>${NOMS[n]}</b><p>${ECH[n][0]}</p></div><span>${c[n]} massif${c[n]>1?'s':''}</span></li>`).join('')}</ol><p class="note">Nombre de massifs dans les derniers bulletins. ${maj()}.</p></section>`};
 const compte=()=>{const c=[0,0,0,0,0,0];D.massifs.forEach(m=>c[niv(m)]++);return c};
-const resume=()=>{const c=compte(),n=[5,4,3,2,1].find(i=>c[i]);return n?`${c[n]} massif${c[n]>1?'s':''} en risque ${n} (${NOMS[n].toLowerCase()})`:'Bulletins en attente'};
 const listeR=r=>`<section class="reg"><h2>${r}</h2><ul class="liste">${de(r).map(m=>`<li><a href="#${slug(m.nom)}">${picto(niv(m),32)}<span>${esc(m.nom)}</span><em>${NOMS[niv(m)]}</em></a></li>`).join('')}</ul></section>`;
 const maj=()=>`Bulletins récupérés le ${dit(paris(new Date(D.genere)))}`;
-const accueil=()=>`<div class="hC">${decor()}<div class="txt"><h1>Avant de sortir, regardez la montagne</h1><p class="chapo">${resume()}</p></div></div><div class="page"><div class="duo"><div>${carte()}</div>${echelle()}</div><div class="regs">${REG.map(listeR).join('')}</div></div>`;
+const accueil=()=>`<div class="hC">${decor()}<div class="txt"><h1>Bulletin d’estimation des risques d’avalanche</h1><p class="chapo">Avant chaque sortie, prenez le temps de consulter le BERA</p></div></div><div class="page"><div class="duo"><div>${carte()}</div>${echelle()}</div><div class="regs">${REG.map(listeR).join('')}</div></div>`;
 const decor=()=>`<svg class="decor" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="ci" x2="0" y2="1"><stop stop-color="#5d9bd3"/><stop offset="1" stop-color="#ffd9c2"/></linearGradient></defs><rect width="1200" height="420" fill="url(#ci)"/><circle cx="955" cy="205" r="40" fill="#fff3d6"/><path d="M0 300 140 190 260 270 420 130 560 260 720 170 880 290 1040 180 1200 280V420H0Z" fill="#a9b9dc"/><path d="M0 360 180 250 300 320 520 150 610 215 690 185 860 330 1010 240 1200 350V420H0Z" fill="#f7fbff"/><path d="M520 150 610 215 690 185 860 330 1010 240 1200 350V420H700L640 330 660 280 560 220ZM180 250 300 320 340 420H190L230 330Z" fill="#b8cfea"/><path d="M0 400Q300 340 600 385T1200 370V420H0Z" fill="#fff"/>${[1010,1050,1090,1140,1170].map((x,i)=>`<path d="M${x} ${335+i%3*8}l14 50h-28Z" fill="#1f4a5c"/>`).join('')}</svg>`;
 /* Graphiques du bulletin */
 const lieu=x=>{const m=x.lieu.match(/^([<>])\s*(\d+)/);return m?`${m[1]==='<'?'Sous':'Au-dessus de'} ${m[2]} m`:({E:'Versants est',S:'Versants sud',O:'Versants ouest',W:'Versants ouest',N:'Versants nord'}[x.lieu]||x.lieu||'Tout le massif')};

@@ -9,9 +9,8 @@ const geo = JSON.parse(await get('liste-massifs')).features;
 const NOMS = { 40: 'Cinto-Rotondo', 41: 'Renoso-Incudine', 12: 'Grandes-Rousses', 20: 'Embrunais-Parpaillon', 22: 'Haut-Var Haut-Verdon', 65: 'Aspe-Ossau', 67: 'Aure-Louron', 70: 'Haute-Ariège', 72: 'Orlu Saint-Barthélemy', 73: 'Capcir-Puymorens', 74: 'Cerdagne-Canigou', 64: 'Pays basque' };
 const [X0, X1, Y0, Y1, W] = [-5.3, 9.75, 41.25, 51.2, 1000], C = Math.cos(46.5 * Math.PI / 180), SC = W / ((X1 - X0) * C);
 const P = ([x, y]) => [+((x - X0) * C * SC).toFixed(2), +((Y1 - y) * SC).toFixed(2)];
-const VILLES = [['Paris', 2.35, 48.86, 'france'], ['Lyon', 4.84, 45.76, 'france'], ['Marseille', 5.37, 43.3, 'france'], ['Toulouse', 1.44, 43.6, 'france'], ['Bordeaux', -.58, 44.84, 'france'], ['Nantes', -1.55, 47.22, 'france'], ['Lille', 3.06, 50.63, 'france'], ['Strasbourg', 7.75, 48.58, 'france'],
-  ['Annecy', 6.13, 45.9, 'alpes'], ['Chambéry', 5.92, 45.57, 'alpes'], ['Grenoble', 5.72, 45.19, 'alpes'], ['Gap', 6.08, 44.56, 'alpes'], ['Briançon', 6.64, 44.9, 'alpes'], ['Nice', 7.27, 43.7, 'alpes'], ['Digne', 6.23, 44.09, 'alpes'],
-  ['Pau', -.37, 43.3, 'pyrenees'], ['Tarbes', .08, 43.23, 'pyrenees'], ['Foix', 1.6, 42.97, 'pyrenees'], ['Perpignan', 2.9, 42.69, 'pyrenees'], ['Ajaccio', 8.74, 41.93, 'corse'], ['Bastia', 9.45, 42.7, 'corse'], ['Corte', 9.15, 42.31, 'corse']];
+const VILLES = [['Annecy', 6.13, 45.9, 'alpes'], ['Chambéry', 5.92, 45.57, 'alpes'], ['Grenoble', 5.72, 45.19, 'alpes'], ['Gap', 6.08, 44.56, 'alpes'], ['Briançon', 6.64, 44.9, 'alpes'], ['Digne', 6.23, 44.09, 'alpes'],
+  ['Pau', -.37, 43.3, 'pyrenees'], ['Tarbes', .08, 43.23, 'pyrenees'], ['Foix', 1.6, 42.97, 'pyrenees'], ['Ajaccio', 8.74, 41.93, 'corse'], ['Bastia', 9.45, 42.7, 'corse'], ['Corte', 9.15, 42.31, 'corse']];
 const fr = JSON.parse(await readFile(new URL('../donnees/france.json', here), 'utf8')).departements;
 const france = { h: Math.round((Y1 - Y0) * SC), d: fr.map(r => 'M' + r.map(q => P(q).map(v => v.toFixed(1)).join(' ')).join('L') + 'Z').join(''), villes: VILLES.map(([n, x, y, z]) => [n, ...P([x, y]), z]) };
 const massifs = await Promise.all(geo.map(async f => {
