@@ -46,7 +46,7 @@ input::placeholder{color:var(--soft);opacity:1}
 .hC{min-height:300px}.hC .txt{padding-block:32px}
 .duo{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}
 .zones{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.zones button{font:600 16px var(--f);min-height:44px;padding:6px 18px;border-radius:99px;border:1px solid var(--soft);background:var(--card);color:var(--ink);cursor:pointer}.zones button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#carte{--u:1.5;display:block;width:100%;aspect-ratio:1/.95;background:#cfe4f5;border-radius:var(--r)}
+#carte{--u:1.5;display:block;width:100%;aspect-ratio:1/.95;background:#dde5ec;border-radius:var(--r)}
 #carte .fr{fill:#fdfefe;stroke:#c3d0de;stroke-width:1;vector-effect:non-scaling-stroke}#carte a path{stroke:var(--ink);stroke-width:1;vector-effect:non-scaling-stroke;stroke-linejoin:round;cursor:pointer}#carte a:hover path,#carte a:focus path{stroke-width:3.5}#carte a:focus{outline:none}
 #carte .k{transform:scale(var(--u))}#carte .et,#carte .ville{pointer-events:none;display:none}#carte .ville text{font:13px var(--f);fill:var(--ink);stroke:#fff;stroke-width:3px;paint-order:stroke}#carte .ville circle{fill:var(--ink)}
 #carte[data-zone=france] .v-france,#carte[data-zone=alpes] :is(.v-alpes,.e-alpes),#carte[data-zone=pyrenees] :is(.v-pyrenees,.e-pyrenees),#carte[data-zone=corse] :is(.v-corse,.e-corse){display:block}
