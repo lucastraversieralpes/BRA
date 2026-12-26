@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { parseBulletin } from './parse.mjs';
-import { demoXml } from './demo.mjs';
+import { demoXml } from './exemple-fictif.mjs';
 const xml = demoXml({ id: 7, nom: 'Chartreuse' }, 0);
 test('lit un bulletin à deux niveaux', () => {
   const b = parseBulletin(xml, 7);

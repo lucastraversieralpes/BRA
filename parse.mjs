@@ -44,7 +44,10 @@ export function parseBulletin(xml, expectedId) {
     niveau: level(r[`RISQUE${i}`]), evolution: (r[`EVOLURISQUE${i}`] ?? '').trim(), lieu: (r[`LOC${i}`] ?? '').trim(),
   })).filter((x, i) => i === 0 || x.niveau);
   const p = child(c, 'PENTE')?.attrs;
-  const e = child(b, 'ENNEIGEMENT');
+  const e = child(b, 'ENNEIGEMENT'), nf = child(b, 'NEIGEFRAICHE'), me = child(b, 'METEO');
+  const pos = v => { const n = num(v); return n === null || n < 0 ? null : n; };
+  const list = (n, name) => (n?.children ?? []).filter(c => c.name === name).map(c => c.attrs);
+  const sat = child(child(b, 'STABILITE'), 'SitAvalTyp')?.attrs;
   return {
     redige: b.attrs.DATEBULLETIN || '', validite,
     max: level(r.RISQUEMAXI), niveaux, altitude: num(r.ALTITUDE), commentaire: (r.COMMENTAIRE ?? '').trim(),
@@ -55,5 +58,11 @@ export function parseBulletin(xml, expectedId) {
     meteo: text(child(child(b, 'METEO'), 'COMMENTAIRE')),
     neige: (e?.children ?? []).filter(n => n.name === 'NIVEAU')
       .map(n => ({ alti: num(n.attrs.ALTI), nord: num(n.attrs.N), sud: num(n.attrs.S) })).filter(n => n.alti !== null),
+    titre: text(child(child(b, 'STABILITE'), 'TITRE')), detail: text(child(child(b, 'STABILITE'), 'TEXTESANSTITRE')),
+    situations: [sat?.SAT1, sat?.SAT2].map(num).filter(n => n >= 1 && n <= 6),
+    limites: { nord: pos(e?.attrs.LimiteNord), sud: pos(e?.attrs.LimiteSud) },
+    fraiche: { alti: num(nf?.attrs.ALTITUDESS), jours: list(nf, 'NEIGE24H').map(a => ({ date: a.DATE.slice(0, 10), min: pos(a.SS24Min), max: pos(a.SS24Max) })) },
+    vent: { bas: num(me?.attrs.ALTITUDEVENT1), haut: num(me?.attrs.ALTITUDEVENT2), echeances: list(me, 'ECHEANCE').map(a => ({ date: a.DATE.slice(0, 16), f1: pos(a.FF1), d1: a.DD1, f2: pos(a.FF2), d2: a.DD2, iso: pos(a.ISO0) })) },
+    semaine: list(child(child(b, 'BSH'), 'RISQUES'), 'RISQUE').map(a => ({ date: a.DATE.slice(0, 10), niveau: level(a.RISQUEMAXI) })),
   };
 }

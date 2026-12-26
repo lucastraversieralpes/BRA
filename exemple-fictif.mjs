@@ -1,4 +1,4 @@
-// Fabrique des bulletins FICTIFS au format Météo-France, pour travailler sans la clé.
+// Fabrique un bulletin FICTIF au format Météo-France, pour les tests seulement.
 export function demoXml({ id, nom }, i) {
   const day = d => new Date(Date.now() + d * 864e5).toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
   const [lo, hi, evo] = [[2, 3, ''], [1, 2, ''], [3, 4, ''], [2, '', ''], [2, 3, '3']][i % 5];

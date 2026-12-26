@@ -1,0 +1,874 @@
+{
+ "1": [
+  {
+   "nom": "Abondance",
+   "bas": 920,
+   "haut": 1689
+  },
+  {
+   "nom": "Avoriaz",
+   "bas": 1156,
+   "haut": 2224
+  },
+  {
+   "nom": "Bernex",
+   "bas": 995,
+   "haut": 1870
+  },
+  {
+   "nom": "Châtel",
+   "bas": 1127,
+   "haut": 2094
+  },
+  {
+   "nom": "Grand Massif (Flaine, Samoëns, Morillon, Les Carroz, Sixt)",
+   "bas": 687,
+   "haut": 2484
+  },
+  {
+   "nom": "Hirmentaz - Les Habères",
+   "bas": 940,
+   "haut": 1604
+  },
+  {
+   "nom": "La Chapelle d'Abondance",
+   "bas": 994,
+   "haut": 1797
+  },
+  {
+   "nom": "Les Gets",
+   "bas": 1114,
+   "haut": 1816
+  },
+  {
+   "nom": "Massif des Brasses",
+   "bas": 1099,
+   "haut": 1491
+  },
+  {
+   "nom": "Morzine",
+   "bas": 984,
+   "haut": 1985
+  },
+  {
+   "nom": "Praz de Lys Sommand",
+   "bas": 1246,
+   "haut": 1960
+  },
+  {
+   "nom": "Roc d'Enfer",
+   "bas": 947,
+   "haut": 1793
+  },
+  {
+   "nom": "Thollon-les-Mémises",
+   "bas": 1078,
+   "haut": 1873
+  }
+ ],
+ "2": [
+  {
+   "nom": "La Clusaz",
+   "bas": 1030,
+   "haut": 2476
+  },
+  {
+   "nom": "La Giettaz - Combloux (Portes du Mont-Blanc)",
+   "bas": 1031,
+   "haut": 1925
+  },
+  {
+   "nom": "Le Grand-Bornand",
+   "bas": 931,
+   "haut": 2027
+  },
+  {
+   "nom": "Le Reposoir",
+   "bas": 978,
+   "haut": 1081
+  },
+  {
+   "nom": "Mont Saxonnex",
+   "bas": 1037,
+   "haut": 1544
+  },
+  {
+   "nom": "Montmin - Col de la Forclaz",
+   "bas": 1104,
+   "haut": 1190
+  },
+  {
+   "nom": "Romme",
+   "bas": 1193,
+   "haut": 1404
+  }
+ ],
+ "3": [
+  {
+   "nom": "Balme - Vallorcine",
+   "bas": 1262,
+   "haut": 2252
+  },
+  {
+   "nom": "Brévent/Flégère (Chamonix)",
+   "bas": 1047,
+   "haut": 2486
+  },
+  {
+   "nom": "Les Contamines",
+   "bas": 1158,
+   "haut": 2444
+  },
+  {
+   "nom": "Les Grands Montets",
+   "bas": 1234,
+   "haut": 2768
+  },
+  {
+   "nom": "Les Houches - Saint-Gervais",
+   "bas": 978,
+   "haut": 1887
+  },
+  {
+   "nom": "Les Planards (Chamonix)",
+   "bas": 1053,
+   "haut": 1242
+  },
+  {
+   "nom": "Megève",
+   "bas": 820,
+   "haut": 2371
+  },
+  {
+   "nom": "Passy - Plaine Joux",
+   "bas": 1329,
+   "haut": 1722
+  },
+  {
+   "nom": "Praz-sur-Arly",
+   "bas": 1008,
+   "haut": 1979
+  }
+ ],
+ "4": [
+  {
+   "nom": "Aillon-Margériaz",
+   "bas": 1386,
+   "haut": 1830
+  },
+  {
+   "nom": "La Féclaz",
+   "bas": 1296,
+   "haut": 1529
+  },
+  {
+   "nom": "Le Revard",
+   "bas": 1275,
+   "haut": 1548
+  },
+  {
+   "nom": "Le Semnoz",
+   "bas": 1412,
+   "haut": 1693
+  }
+ ],
+ "5": [
+  {
+   "nom": "Arêches Beaufort",
+   "bas": 1022,
+   "haut": 2319
+  },
+  {
+   "nom": "Crest-Voland Cohennoz",
+   "bas": 1217,
+   "haut": 1607
+  },
+  {
+   "nom": "Flumet",
+   "bas": 1029,
+   "haut": 1563
+  },
+  {
+   "nom": "Les Saisies",
+   "bas": 1181,
+   "haut": 2045
+  },
+  {
+   "nom": "Notre-Dame-de-Bellecombe",
+   "bas": 1136,
+   "haut": 2048
+  }
+ ],
+ "6": [
+  {
+   "nom": "La Rosière",
+   "bas": 1192,
+   "haut": 2799
+  },
+  {
+   "nom": "Les Arcs",
+   "bas": 1222,
+   "haut": 3205
+  },
+  {
+   "nom": "Sainte-Foy Tarentaise",
+   "bas": 1509,
+   "haut": 2620
+  },
+  {
+   "nom": "Tignes - Val d'Isère",
+   "bas": 1559,
+   "haut": 3447,
+   "partiel": true
+  }
+ ],
+ "7": [
+  {
+   "nom": "Col de Marcieu",
+   "bas": 1022,
+   "haut": 1270
+  },
+  {
+   "nom": "Col de Porte",
+   "bas": 1226,
+   "haut": 1327
+  },
+  {
+   "nom": "Le Granier",
+   "bas": 996,
+   "haut": 1408
+  },
+  {
+   "nom": "Le Sappey-en-Chartreuse",
+   "bas": 969,
+   "haut": 1104
+  },
+  {
+   "nom": "Les Egaux - St Hugues",
+   "bas": 949,
+   "haut": 1081
+  },
+  {
+   "nom": "Les Entremonts",
+   "bas": 1105,
+   "haut": 1425
+  },
+  {
+   "nom": "Saint-Hilaire-du-Touvet",
+   "bas": 974,
+   "haut": 1318
+  },
+  {
+   "nom": "Saint-Pierre-de-Chartreuse",
+   "bas": 1083,
+   "haut": 1743
+  }
+ ],
+ "8": [
+  {
+   "nom": "Chamrousse",
+   "bas": 1411,
+   "haut": 2246
+  },
+  {
+   "nom": "Le Collet d'Allevard",
+   "bas": 1421,
+   "haut": 2084
+  },
+  {
+   "nom": "Les 7 Laux",
+   "bas": 1333,
+   "haut": 2372
+  },
+  {
+   "nom": "Stade des Neiges du Barioz",
+   "bas": 1366,
+   "haut": 1693
+  }
+ ],
+ "9": [
+  {
+   "nom": "Albiez-Montrond",
+   "bas": 1490,
+   "haut": 2012
+  },
+  {
+   "nom": "Les Karellis",
+   "bas": 1550,
+   "haut": 2484
+  },
+  {
+   "nom": "Les Sybelles (La Toussuire, Le Corbier, Saint-Sorlin)",
+   "bas": 1083,
+   "haut": 2587
+  },
+  {
+   "nom": "Valloire - Valmeinier",
+   "bas": 1406,
+   "haut": 2738
+  }
+ ],
+ "10": [
+  {
+   "nom": "Courchevel",
+   "bas": 1258,
+   "haut": 2695
+  },
+  {
+   "nom": "La Plagne",
+   "bas": 1217,
+   "haut": 3058
+  },
+  {
+   "nom": "Les Ménuires",
+   "bas": 1386,
+   "haut": 2838
+  },
+  {
+   "nom": "Méribel",
+   "bas": 1132,
+   "haut": 2920
+  },
+  {
+   "nom": "Orelle",
+   "bas": 2338,
+   "haut": 3221
+  },
+  {
+   "nom": "Pralognan-la-Vanoise",
+   "bas": 1406,
+   "haut": 2336
+  },
+  {
+   "nom": "Saint-François-Longchamp",
+   "bas": 1761,
+   "haut": 2516
+  },
+  {
+   "nom": "Tignes - Val d'Isère",
+   "bas": 1559,
+   "haut": 3447,
+   "partiel": true
+  },
+  {
+   "nom": "Val Thorens",
+   "bas": 1822,
+   "haut": 3175
+  },
+  {
+   "nom": "Valmorel",
+   "bas": 1219,
+   "haut": 2399
+  }
+ ],
+ "11": [
+  {
+   "nom": "Aussois",
+   "bas": 1532,
+   "haut": 2680
+  },
+  {
+   "nom": "Bessans",
+   "bas": 1706,
+   "haut": 1842
+  },
+  {
+   "nom": "Bonneval-sur-Arc",
+   "bas": 1794,
+   "haut": 2948
+  },
+  {
+   "nom": "La Norma",
+   "bas": 1352,
+   "haut": 2723
+  },
+  {
+   "nom": "Tignes - Val d'Isère",
+   "bas": 1559,
+   "haut": 3447,
+   "partiel": true
+  },
+  {
+   "nom": "Val Cenis",
+   "bas": 1306,
+   "haut": 2737
+  },
+  {
+   "nom": "Valfréjus",
+   "bas": 1552,
+   "haut": 2724
+  }
+ ],
+ "12": [
+  {
+   "nom": "Alpe d'Huez",
+   "bas": 1124,
+   "haut": 3306
+  },
+  {
+   "nom": "La Grave",
+   "bas": 1457,
+   "haut": 3543,
+   "partiel": true
+  },
+  {
+   "nom": "Le Chazelet",
+   "bas": 1730,
+   "haut": 2159
+  }
+ ],
+ "13": [
+  {
+   "nom": "Montgenèvre",
+   "bas": 1795,
+   "haut": 2581,
+   "partiel": true
+  }
+ ],
+ "14": [
+  {
+   "nom": "Autrans - Grand domaine la Sure",
+   "bas": 1262,
+   "haut": 1605
+  },
+  {
+   "nom": "Font d'Urle Chaud Clapier",
+   "bas": 1273,
+   "haut": 1541
+  },
+  {
+   "nom": "Gresse en Vercors",
+   "bas": 1247,
+   "haut": 1696
+  },
+  {
+   "nom": "Les Coulmes",
+   "bas": 1064,
+   "haut": 1226
+  },
+  {
+   "nom": "Montagnes de Lans",
+   "bas": 1374,
+   "haut": 1789
+  },
+  {
+   "nom": "Méaudre",
+   "bas": 1003,
+   "haut": 1573
+  },
+  {
+   "nom": "Station du Col de Rousset",
+   "bas": 1256,
+   "haut": 1692
+  },
+  {
+   "nom": "Villard de Lans - Corrençon",
+   "bas": 1108,
+   "haut": 2055
+  }
+ ],
+ "15": [
+  {
+   "nom": "Domaine Alpin du Col d'Ornon",
+   "bas": 1332,
+   "haut": 1867
+  },
+  {
+   "nom": "L'Alpe du Grand Serre",
+   "bas": 1363,
+   "haut": 2166
+  },
+  {
+   "nom": "La Grave",
+   "bas": 1457,
+   "haut": 3543,
+   "partiel": true
+  },
+  {
+   "nom": "Les Deux Alpes",
+   "bas": 1284,
+   "haut": 3511
+  }
+ ],
+ "16": [
+  {
+   "nom": "Pelvoux-Vallouise",
+   "bas": 1231,
+   "haut": 2219
+  },
+  {
+   "nom": "Puy-Saint-Vincent",
+   "bas": 1411,
+   "haut": 2664
+  },
+  {
+   "nom": "Serre-Chevalier",
+   "bas": 1219,
+   "haut": 2765
+  }
+ ],
+ "17": [
+  {
+   "nom": "Montgenèvre",
+   "bas": 1795,
+   "haut": 2581,
+   "partiel": true
+  },
+  {
+   "nom": "Queyras - Aiguilles",
+   "bas": 1449,
+   "haut": 1472
+  },
+  {
+   "nom": "Queyras - Arvieux",
+   "bas": 1692,
+   "haut": 2105
+  },
+  {
+   "nom": "Queyras - Ceillac",
+   "bas": 1652,
+   "haut": 2449
+  },
+  {
+   "nom": "Queyras - Haut-Guil (Abriès)",
+   "bas": 1549,
+   "haut": 2400
+  },
+  {
+   "nom": "Queyras - Molines/Saint-Véran",
+   "bas": 1739,
+   "haut": 2805
+  }
+ ],
+ "18": [
+  {
+   "nom": "Dévoluy",
+   "bas": 1458,
+   "haut": 2494
+  },
+  {
+   "nom": "Laye-en-Champsaur",
+   "bas": 1301,
+   "haut": 1831
+  },
+  {
+   "nom": "Lus la Jarjatte",
+   "bas": 1180,
+   "haut": 1519
+  }
+ ],
+ "19": [
+  {
+   "nom": "Ancelle",
+   "bas": 1323,
+   "haut": 1798
+  },
+  {
+   "nom": "Chaillol",
+   "bas": 1457,
+   "haut": 1929
+  },
+  {
+   "nom": "Orcières Merlette",
+   "bas": 1826,
+   "haut": 2731
+  },
+  {
+   "nom": "Saint-Léger-les-Mélèzes",
+   "bas": 1263,
+   "haut": 1983
+  },
+  {
+   "nom": "Serre Eyraud",
+   "bas": 1462,
+   "haut": 1990
+  }
+ ],
+ "20": [
+  {
+   "nom": "Crévoux",
+   "bas": 1615,
+   "haut": 2537
+  },
+  {
+   "nom": "Les Orres",
+   "bas": 1554,
+   "haut": 2700
+  },
+  {
+   "nom": "Réallon",
+   "bas": 1553,
+   "haut": 2111
+  },
+  {
+   "nom": "Vars - Risoul",
+   "bas": 1632,
+   "haut": 2722
+  }
+ ],
+ "21": [
+  {
+   "nom": "Larche",
+   "bas": 1685,
+   "haut": 1854
+  },
+  {
+   "nom": "Le Sauze - Super-Sauze",
+   "bas": 1374,
+   "haut": 2388
+  },
+  {
+   "nom": "Montclar",
+   "bas": 1334,
+   "haut": 2465
+  },
+  {
+   "nom": "Pra-Loup",
+   "bas": 1495,
+   "haut": 2497
+  },
+  {
+   "nom": "Sainte-Anne la Condamine",
+   "bas": 1835,
+   "haut": 2409
+  }
+ ],
+ "22": [
+  {
+   "nom": "Auron",
+   "bas": 1597,
+   "haut": 2445
+  },
+  {
+   "nom": "Roubion-Les-Buisses",
+   "bas": 1421,
+   "haut": 1909
+  },
+  {
+   "nom": "Val Pelens",
+   "bas": 1594,
+   "haut": 1682
+  },
+  {
+   "nom": "Val d'Allos - La Foux",
+   "bas": 1702,
+   "haut": 2592
+  },
+  {
+   "nom": "Val d'Allos - Le Seignus",
+   "bas": 1514,
+   "haut": 2415
+  },
+  {
+   "nom": "Valberg",
+   "bas": 1414,
+   "haut": 2012
+  }
+ ],
+ "23": [
+  {
+   "nom": "Isola 2000",
+   "bas": 1828,
+   "haut": 2601
+  },
+  {
+   "nom": "La Colmiane",
+   "bas": 1431,
+   "haut": 1787
+  },
+  {
+   "nom": "Turini - Camp d'Argent",
+   "bas": 1741,
+   "haut": 1922
+  }
+ ],
+ "40": [
+  {
+   "nom": "Asco",
+   "bas": 1423,
+   "haut": 1497
+  },
+  {
+   "nom": "Vergio",
+   "bas": 1401,
+   "haut": 1416
+  }
+ ],
+ "41": [
+  {
+   "nom": "Ghisoni",
+   "bas": 1592,
+   "haut": 1871
+  },
+  {
+   "nom": "Val d'Ese",
+   "bas": 1613,
+   "haut": 1811
+  }
+ ],
+ "64": [
+  {
+   "nom": "La Pierre Saint-Martin",
+   "bas": 1519,
+   "haut": 2146
+  }
+ ],
+ "65": [
+  {
+   "nom": "Artouste",
+   "bas": 1775,
+   "haut": 2038
+  },
+  {
+   "nom": "Gourette",
+   "bas": 1353,
+   "haut": 2453
+  }
+ ],
+ "66": [
+  {
+   "nom": "Cauterets Cirque du Lys",
+   "bas": 1725,
+   "haut": 2420
+  },
+  {
+   "nom": "Cauterets Pont d'Espagne",
+   "bas": 1507,
+   "haut": 1746
+  },
+  {
+   "nom": "Gavarnie-Gèdre",
+   "bas": 1818,
+   "haut": 2283
+  },
+  {
+   "nom": "Grand Tourmalet",
+   "bas": 1459,
+   "haut": 2464
+  },
+  {
+   "nom": "Hautacam",
+   "bas": 1499,
+   "haut": 1726
+  },
+  {
+   "nom": "Luz-Ardiden",
+   "bas": 1690,
+   "haut": 2485
+  },
+  {
+   "nom": "Piau-Engaly",
+   "bas": 1762,
+   "haut": 2527
+  }
+ ],
+ "67": [
+  {
+   "nom": "Peyragudes",
+   "bas": 1389,
+   "haut": 2360
+  },
+  {
+   "nom": "Saint-Lary",
+   "bas": 1595,
+   "haut": 2462
+  },
+  {
+   "nom": "Val-Louron",
+   "bas": 1442,
+   "haut": 2071
+  }
+ ],
+ "68": [
+  {
+   "nom": "Bourg d'Oueil",
+   "bas": 1321,
+   "haut": 1424
+  },
+  {
+   "nom": "Superbagnères",
+   "bas": 1463,
+   "haut": 2122
+  }
+ ],
+ "69": [
+  {
+   "nom": "Guzet",
+   "bas": 1103,
+   "haut": 2049
+  },
+  {
+   "nom": "Le Mourtis",
+   "bas": 1386,
+   "haut": 1795
+  }
+ ],
+ "70": [
+  {
+   "nom": "Ax 3 Domaines",
+   "bas": 1376,
+   "haut": 2345
+  },
+  {
+   "nom": "Goulier",
+   "bas": 1483,
+   "haut": 1825
+  }
+ ],
+ "72": [
+  {
+   "nom": "Ascou",
+   "bas": 1496,
+   "haut": 2064
+  },
+  {
+   "nom": "Camurac",
+   "bas": 1513,
+   "haut": 1776
+  },
+  {
+   "nom": "Les Monts d'Olmes",
+   "bas": 1405,
+   "haut": 1947
+  },
+  {
+   "nom": "Mijanès-Donezan",
+   "bas": 1535,
+   "haut": 2015
+  }
+ ],
+ "73": [
+  {
+   "nom": "Font-Romeu - Pyrénées 2000",
+   "bas": 1716,
+   "haut": 2215
+  },
+  {
+   "nom": "Formiguères",
+   "bas": 1738,
+   "haut": 2305
+  },
+  {
+   "nom": "La Quillane",
+   "bas": 1709,
+   "haut": 1806
+  },
+  {
+   "nom": "Les Angles",
+   "bas": 1635,
+   "haut": 2358
+  },
+  {
+   "nom": "Porté-Puymorens",
+   "bas": 1621,
+   "haut": 2474
+  }
+ ],
+ "74": [
+  {
+   "nom": "Espace Cambre d'Aze",
+   "bas": 1631,
+   "haut": 2377
+  }
+ ]
+}
