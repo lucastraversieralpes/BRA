@@ -24,7 +24,12 @@ svg{max-width:100%}.pic{flex:none;display:block}
 .guide{max-width:920px}.guide h2{font-size:28px;margin:40px 0 12px}.etapes{counter-reset:e;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.etapes li{counter-increment:e;border-top:4px solid var(--acc);padding-top:10px}.etapes li:before{content:counter(e);font:800 34px/1 var(--titre)}.etapes b{display:block}.etapes p{font-size:15px}
 .niv{display:grid;grid-template-columns:180px 1fr;margin-top:8px;background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}.niv>div:last-child{padding:14px 18px}.bd{display:flex;align-items:center;gap:12px;padding:12px 16px}
 #situations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:16px}.si{display:flex;gap:16px}.si h3{margin-top:0}.guide li{margin-bottom:4px}
-footer{border-top:1px solid var(--line);padding:24px max(16px,4vw);font-size:14px;color:var(--soft)}
+footer{margin-top:40px;font-size:16px;color:#dbe7f5}footer .cretes{display:block;width:100%;height:clamp(40px,8vw,110px);fill:var(--ink);margin-bottom:-1px}
+.pied{background:var(--ink);padding:20px max(16px,4vw) 32px}.pied>div{max-width:1240px;margin:auto}.pied a{color:#fff}.pied p{margin:0 0 8px}
+.pied .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px 48px}.pied .marque{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;color:#fff}.marque img{background:#fff;border-radius:12px;padding:3px}
+.pied h2{font-size:17px;margin:0 0 10px;color:#fff}.pied nav{display:flex;flex-direction:column;align-items:flex-start;gap:0}.pied nav a{padding:5px 0}.pied .urgence{display:inline-block;background:#ff9900;color:var(--ink);font-weight:700;text-decoration:none;border-radius:999px;padding:9px 18px}
+.pied .sources{margin-top:28px;padding-top:18px;border-top:1px solid #ffffff33;font-size:14px}
+@media(max-width:700px){.pied .cols{grid-template-columns:1fr}}
 .mur{grid-column:1/-1;columns:3;column-gap:20px}.mur .bl{break-inside:avoid;margin-bottom:20px}
 .off{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:16px}.off .bt{background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:var(--r);font-weight:700;text-decoration:none}.off .note{flex:1 1 100%}
 .bd .pic{background:#fff;border-radius:6px;padding:4px}
