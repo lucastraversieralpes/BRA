@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr" data-v="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maquettes du site BRA</title><style>__CSS__</style></head><body>
+<div id="choix"><span>Maquette</span><button data-m="a">A. Carte</button><button data-m="b">B. Tableau</button><button data-m="c">C. Montagne</button><span>Bulletins figés du 26 décembre 2026. Ne pas utiliser pour une sortie.</span></div>
+<header><a class="logo" href="#accueil">Risque d'avalanche</a><nav><a href="#accueil" data-p="accueil">Accueil</a><a href="#comprendre" data-p="comprendre">Comprendre</a></nav>
+<div class="sel"><label for="massif">Massif</label><select id="massif"></select></div>
+<div class="sel"><label for="station">Station</label><input id="station" list="stations" placeholder="Ex. Val Thorens" autocomplete="off"><datalist id="stations"></datalist></div></header>
+<main id="main"></main>
+<template id="guide">__GUIDE__</template>
+<footer><p>Source : Météo-France, bulletin d'estimation du risque d'avalanche. Contours des massifs : Météo-France. Domaines skiables : © contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, via OpenSkiMap.</p>
+<p>Site indépendant : seul le <a href="https://meteofrance.com/meteo-montagne">bulletin officiel de Météo-France</a> fait foi. En cas d'accident, appelez le 112.</p></footer>
+<script type="application/json" id="data">__DATA__</script><script type="text/plain" id="pdf">__PDF__</script><script>__APP__</script></body></html>
