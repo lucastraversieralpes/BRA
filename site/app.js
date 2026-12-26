@@ -67,7 +67,8 @@ const fl=(d,f)=>`<span class="fl">${ANG[d]===undefined?'':`<svg width="26" heigh
 const vent=b=>`<table class="vent"><thead><tr><th></th><th>${b.vent.bas} m</th><th>${b.vent.haut} m</th><th>0 °C à</th></tr></thead><tbody>${b.vent.echeances.map(e=>`<tr><th>${jour(e.date,{weekday:'short'})} ${+e.date.slice(11,13)}h</th><td>${fl(e.d1,e.f1)}</td><td>${fl(e.d2,e.f2)}</td><td>${e.iso==null?'?':e.iso+' m'}</td></tr>`).join('')}</tbody></table><p class="note">Vent en km/h. La flèche montre où il souffle.</p>`;
 const MF={'Alpes du Nord':'alpes-du-nord','Alpes du Sud':'alpes-du-sud','Pyrénées':'pyrenees','Corse':'corse'};
 const mfr=b=>`https://meteofrance.com/meteo-montagne/${MF[b.region]}/risques-avalanche`;
-const officiel=b=>`<div class="off">${b.pdf?`<a class="bt" href="${esc(b.pdf)}" target="_blank" rel="noopener">Bulletin officiel (PDF)</a>`:''}<a href="${mfr(b)}" target="_blank" rel="noopener">Voir sur meteofrance.com</a></div>`;
+// Le lien vers meteofrance.com ne sert que si le PDF officiel n'a pas pu être récupéré.
+const officiel=b=>`<div class="off">${b.pdf?`<a class="bt" href="${esc(b.pdf)}" target="_blank" rel="noopener">Bulletin officiel (PDF)</a>`:`<a class="bt" href="${mfr(b)}" target="_blank" rel="noopener">Bulletin officiel sur meteofrance.com</a>`}</div>`;
 const carteS=(t,h,c='')=>h?`<section class="bl ${c}"><h2>${t}</h2>${h}</section>`:'';
 const para=(...p)=>p.filter(Boolean).map(x=>`<p>${esc(x)}</p>`).join('');
 const stations=b=>b.stations.length?`<ul class="sta">${b.stations.map(s=>`<li><b>${esc(s.nom)}</b><span>${s.bas} à ${s.haut} m${s.partiel?', en partie':''}</span></li>`).join('')}</ul>`:'';
