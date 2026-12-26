@@ -65,6 +65,11 @@ async function massif(f) {
 // Trois massifs à la fois : 70 appels en tout, sous la limite de 100 par minute.
 const massifs = [], file = [...geo];
 await Promise.all([1, 2, 3].map(async () => { for (let f; (f = file.shift());) massifs.push(await massif(f)); }));
+// L'API coupe parfois la connexion : on reprend les massifs incomplets après une pause.
+for (let passe = 0; passe < 3 && massifs.some(m => !m.pdf); passe++) {
+  await new Promise(r => setTimeout(r, 20000));
+  for (const [i, m] of massifs.entries()) if (!m.pdf) massifs[i] = await massif(geo.find(f => f.properties.code === m.id));
+}
 const ok = massifs.filter(m => !m.indisponible).length;
 if (!ok) { console.error('Aucun bulletin reçu : le site en ligne est conservé.'); process.exit(1); }
 const ordre = ['Alpes du Nord', 'Alpes du Sud', 'Pyrénées', 'Corse'];
