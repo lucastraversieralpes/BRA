@@ -1,6 +1,6 @@
 // node build.mjs : récupère les bulletins et les PDF officiels, puis fabrique le site dans public/.
 // Clé : variable METEOFRANCE_API_KEY. Dans Claude, le secret réseau l'ajoute lui-même et la variable reste vide.
-import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
+import { copyFile, readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { parseBulletin } from './parse.mjs';
 
 const here = new URL('./', import.meta.url), out = new URL('public/', here);
@@ -80,4 +80,5 @@ for (const [k, f] of [['__CSS__', 'style.css'], ['__APP__', 'app.js'], ['__GUIDE
 html = html.replace('__FONT__', (await readFile(new URL('site/figtree.woff2', here))).toString('base64'));
 html = html.replace('__DATA__', () => JSON.stringify({ genere: new Date().toISOString(), france, massifs }).replace(/</g, '\\u003c'));
 await writeFile(new URL('index.html', out), html);
+for (const f of ['logo.svg', 'logo-180.png']) await copyFile(new URL('site/' + f, here), new URL(f, out));
 console.log(`${ok}/${massifs.length} bulletins, ${massifs.filter(m => m.pdf).length} PDF`);
