@@ -53,6 +53,7 @@ export function parseBulletin(xml, expectedId) {
     max: level(r.RISQUEMAXI), niveaux, altitude: num(r.ALTITUDE), commentaire: (r.COMMENTAIRE ?? '').trim(),
     j2: level(r.RISQUEMAXIJ2), dateJ2: (r.DATE_RISQUE_J2 ?? '').slice(0, 10), commentaireJ2: text(child(c, 'CommentaireRisqueJ2')),
     pentes: p ? Object.fromEntries(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'].map(k => [k, p[k] === 'true'])) : null,
+    pentesTexte: (p?.COMMENTAIRE ?? '').trim(),
     accidentel: text(child(c, 'ACCIDENTEL')), naturel: text(child(c, 'NATUREL')), resume: text(child(c, 'RESUME')), avis: text(child(c, 'AVIS')),
     stabilite: text(child(child(b, 'STABILITE'), 'TEXTE')), qualite: text(child(child(b, 'QUALITE'), 'TEXTE')),
     meteo: text(child(child(b, 'METEO'), 'COMMENTAIRE')),
