@@ -63,9 +63,8 @@ h1{letter-spacing:-.02em;font-weight:800}h2{letter-spacing:-.01em}
 .off .bt{font-size:19px;padding:16px 28px}.off .bt::before{content:"";display:inline-block;width:20px;height:20px;margin-right:12px;vertical-align:-3px;background:currentColor;-webkit-mask:var(--dl);mask:var(--dl);--dl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.500' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2v11M5 8.500l5 5 5-5M3 18h14'/%3E%3C/svg%3E") center/contain no-repeat}
 .prev-txt{font-weight:600;margin:14px 0 0;max-width:52ch}.une{font-size:21px;font-weight:700;line-height:1.35}.une p{margin:0}.sits b{align-self:center}
 .lex{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:16px}.lex li{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
-.lien .bt{display:inline-block;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:var(--r);font-weight:700;text-decoration:none}
 .vent{margin-top:14px}.vent th{white-space:nowrap;vertical-align:bottom}
 #echelle .niv{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-left:10px solid var(--c);border-radius:var(--r);padding:18px 20px;margin:0 0 14px}
 #echelle h3{display:flex;align-items:center;gap:14px;margin:0;font-size:20px}#echelle dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}#echelle dt{font-size:14px;color:var(--soft)}#echelle dd{margin:2px 0 0;font-weight:600;line-height:1.35}
 @media(max-width:700px){#echelle .niv,#echelle dl{grid-template-columns:1fr}#echelle dl{gap:10px}}
-#echelle{margin-top:18px}.guide .lien{margin:18px 0}
+#echelle{margin-top:18px}
