@@ -89,15 +89,22 @@ function comprendre(){$('main').innerHTML=$('guide').innerHTML;
   $('etapes').innerHTML=[['Le niveau','Le chiffre de 1 à 5 est le maximum du massif.'],["L'altitude et l'heure",'Le risque change souvent au-dessus d\'une altitude, ou au fil de la journée.'],["L'orientation",'La rose montre les pentes les plus exposées. Les autres ne sont pas sûres pour autant.'],['La situation','Neige ventée, humide, couche fragile : elle dit quoi chercher sur le terrain.'],['Le texte','La partie « stabilité » est la plus utile. Finissez par la tendance.']].map(([t,p])=>`<li><b>${t}</b><p>${p}</p></li>`).join('');
   $('echelle').innerHTML=[5,4,3,2,1].map(n=>`<div class="niv"><div class="bd" style="background:${COUL[n]};color:${ENCRE[n]}">${picto(n,52)}<b>${NOMS[n]}</b></div><div><p><b>${ECH[n][0]}</b></p><p>${ECH[n][1]}</p></div></div>`).join('');
   $('situations').innerHTML=[1,2,3,4,5,6].map(n=>`<div class="si">${sat(n,56)}<div><h3>${SAT[n][0]}</h3><p>${SAT[n][1]}</p><p><b>${SAT[n][2]}</b></p></div></div>`).join('')}
+let zoneCam='alpes';
+const cam=s=>`<li><div class="im"><span>Emplacement de l'image</span></div><b>${esc(s.nom)}</b><span>${s.bas} à ${s.haut} m</span></li>`;
+function webcams(){$('main').innerHTML=`<div class="page"><h1>Webcams</h1><p class="chapo">Regardez l'enneigement et la visibilité dans les stations, massif par massif.</p>
+<div class="zones" role="group" aria-label="Choix des montagnes">${Object.entries(ZONES).map(([k,[n]])=>`<button data-w="${k}" aria-pressed="${k===zoneCam}"><b>${n}</b></button>`).join('')}</div>
+${D.massifs.filter(m=>m.carte===zoneCam&&m.stations.length).map(m=>`<section class="cams"><h2>${picto(niv(m),40)}${esc(m.nom)}<a href="#${slug(m.nom)}">Lire le bulletin</a></h2><ul>${m.stations.map(cam).join('')}</ul></section>`).join('')}
+<p class="note">Une webcam ne montre pas le risque d'avalanche : lisez toujours le bulletin du massif.</p></div>`;
+  document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{zoneCam=b.dataset.w;webcams();document.querySelector(`[data-w="${zoneCam}"]`).focus()})}
 const ST=D.massifs.flatMap(m=>m.stations.map(s=>({t:`${s.nom} (${m.nom})`,m})));
 $('stations').innerHTML=ST.map(s=>`<option value="${esc(s.t)}">`).join('');
 const cherche=()=>{const c=$('station'),v=c.value.trim(),q=slug(v),e=$('erreur');e.hidden=true;if(!v)return;
   const m=ST.find(s=>s.t===v)?.m||(q.length>2&&(ST.find(s=>slug(s.t).startsWith(q))?.m||ST.find(s=>slug(s.t).includes(q))?.m||D.massifs.find(m=>slug(m.nom).includes(q))));
   if(m){c.value='';c.blur();location.hash=slug(m.nom)}else e.hidden=false};
 $('recherche').onsubmit=e=>{e.preventDefault();cherche()};$('station').onchange=cherche;$('station').oninput=()=>{$('erreur').hidden=true};
-function draw(haut){const h=location.hash.slice(1)||'accueil',m=D.massifs.find(x=>slug(x.nom)===h),p=m?'':h==='comprendre'?h:'accueil';
-  if(m)$('main').innerHTML=massif(m);else if(p==='comprendre')comprendre();else {$('main').innerHTML=accueil();zoom(zone,1)}
-  document.title=(m?m.nom+' : ':p==='comprendre'?'Comprendre : ':'')+'Bulletin d’estimation des risques d’avalanche';document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.p===p));
+function draw(haut){const h=location.hash.slice(1)||'accueil',m=D.massifs.find(x=>slug(x.nom)===h),p=m?'':['comprendre','webcams'].includes(h)?h:'accueil';
+  if(m)$('main').innerHTML=massif(m);else if(p==='comprendre')comprendre();else if(p==='webcams')webcams();else {$('main').innerHTML=accueil();zoom(zone,1)}
+  document.title=(m?m.nom+' : ':p==='comprendre'?'Comprendre : ':p==='webcams'?'Webcams : ':'')+'Bulletin d’estimation des risques d’avalanche';document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.p===p));
   if(haut)scrollTo(0,0)}
 addEventListener('hashchange',()=>draw(1));draw();
 // Une page restée ouverte doit signaler un bulletin devenu périmé.
