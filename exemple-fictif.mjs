@@ -19,6 +19,7 @@ export function demoXml({ id, nom }, i) {
 Les paragraphes du bulletin sont conservés.]]></TEXTE></STABILITE>
 <QUALITE><TEXTE>${f} Ici figurera la qualité de la neige &amp; son évolution.</TEXTE></QUALITE>
 <ENNEIGEMENT>${[1500, 2000, 2500].map((a, k) => `<NIVEAU ALTI="${a}" N="${40 + 45 * k + i * 3}" S="${15 + 40 * k + i * 2}"/>`).join('')}</ENNEIGEMENT>
-<METEO><COMMENTAIRE>${f} Ici figurera l'aperçu météo.</COMMENTAIRE></METEO>
+<METEO ALTITUDEVENT1="2000" ALTITUDEVENT2="3000"><COMMENTAIRE>${f} Ici figurera l'aperçu météo.</COMMENTAIRE><ECHEANCE DATE="${day(1)}T12:00:00" FF1="25" DD1="SO" FF2="90" DD2="NO" ISO0="1800" PLUIENEIGE="1100" TEMPSSENSIBLE="81" MERNUAGES="-1"/></METEO>
+<BSH><ENNEIGEMENTS>${[-1, 0].map(d => `<ENNEIGEMENT DATE="${day(d)}T00:00:00" LimiteSud="1200" LimiteNord="1100"><NIVEAU ALTI="1500" N="${40 - d * 10}" S="-1"/></ENNEIGEMENT>`).join('')}</ENNEIGEMENTS></BSH>
 </BULLETINS_NEIGE_AVALANCHE>`;
 }

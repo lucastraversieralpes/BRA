@@ -15,3 +15,8 @@ test('refuse un autre massif ou un XML tronqué', () => {
 test('ne suppose jamais un niveau de risque', () => {
   assert.equal(parseBulletin(xml.replace('RISQUEMAXI="3"', 'RISQUEMAXI="-1"'), 7).max, null);
 });
+test("lit la météo et l'historique de l'enneigement", () => {
+  const b = parseBulletin(xml, 7), e = b.vent.echeances[0];
+  assert.deepEqual([e.temps, e.pluieNeige, e.merNuages], [81, 1100, null]);
+  assert.deepEqual(b.historique.map(j => j.niveaux), [[{ alti: 1500, nord: 50, sud: null }], [{ alti: 1500, nord: 40, sud: null }]]);
+});
