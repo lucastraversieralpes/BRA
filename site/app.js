@@ -103,15 +103,17 @@ function massif(b){
 function comprendre(){$('main').innerHTML=$('guide').innerHTML;
   $('echelle').innerHTML=[5,4,3,2,1].map(n=>`<div class="niv" style="--c:${COUL[n]}"><h3>${picto(n,64)}${NOMS[n]}</h3><dl>${['Pentes instables','Déclenchement','Départs spontanés'].map((t,i)=>EAWS[n][i]?`<div><dt>${t}</dt><dd>${EAWS[n][i]}</dd></div>`:'<div></div>').join('')}</dl></div>`).join('');
   $('situations').innerHTML=[1,2,3,4,5,6].map(n=>`<li>${sat(n,56)}<b>${SAT[n]}</b></li>`).join('')}
+// Mentions exigées par les licences (IGN, OpenStreetMap, Météo-France) : à garder sur le site.
+const credits=()=>`<div class="page guide"><h1>Crédits</h1><ul><li>Bulletins et contours des massifs : Météo-France</li><li>Échelle européenne de risque d'avalanche : EAWS</li><li>Fond de carte : IGN</li><li>Recherche par station : © contributeurs <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (licence ODbL), via OpenSkiMap</li></ul></div>`;
 const ST=D.massifs.flatMap(m=>m.stations.map(s=>({t:`${s.nom} (${m.nom})`,m})));
 $('stations').innerHTML=ST.map(s=>`<option value="${esc(s.t)}">`).join('');
 const cherche=()=>{const c=$('station'),v=c.value.trim(),q=slug(v),e=$('erreur');e.hidden=true;if(!v)return;
   const m=ST.find(s=>s.t===v)?.m||(q.length>2&&(ST.find(s=>slug(s.t).startsWith(q))?.m||ST.find(s=>slug(s.t).includes(q))?.m||D.massifs.find(m=>slug(m.nom).includes(q))));
   if(m){c.value='';c.blur();location.hash=slug(m.nom)}else e.hidden=false};
 $('recherche').onsubmit=e=>{e.preventDefault();cherche()};$('station').onchange=cherche;$('station').oninput=()=>{$('erreur').hidden=true};
-function draw(haut){const h=location.hash.slice(1)||'accueil',m=D.massifs.find(x=>slug(x.nom)===h),p=m?'':h==='comprendre'?h:'accueil';
-  if(m)$('main').innerHTML=massif(m);else if(p==='comprendre')comprendre();else {$('main').innerHTML=accueil();zoom(zone,1)}
-  document.title=(m?m.nom+' : ':p==='comprendre'?'Comprendre : ':'')+'Bulletin d’estimation des risques d’avalanche';document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.p===p));
+function draw(haut){const h=location.hash.slice(1)||'accueil',m=D.massifs.find(x=>slug(x.nom)===h),p=m?'':['comprendre','credits'].includes(h)?h:'accueil';
+  if(m)$('main').innerHTML=massif(m);else if(p==='comprendre')comprendre();else if(p==='credits')$('main').innerHTML=credits();else {$('main').innerHTML=accueil();zoom(zone,1)}
+  document.title=(m?m.nom+' : ':p==='comprendre'?'Comprendre : ':p==='credits'?'Crédits : ':'')+'Bulletin d’estimation des risques d’avalanche';document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.p===p));
   if(haut)scrollTo(0,0)}
 addEventListener('hashchange',()=>draw(1));draw();
 // Une page restée ouverte doit signaler un bulletin devenu périmé.
