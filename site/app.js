@@ -10,7 +10,6 @@ const EAWS=[0,
   ['Beaucoup de pentes raides','Possible, parfois même par faible surcharge','Dans certains cas, quelques grandes avalanches, parfois très grandes'],
   ['La plupart des pentes raides','Probable même par faible surcharge','Dans certains cas, nombreuses grandes avalanches, parfois très grandes'],
   ['Instabilité généralisée','','Nombreuses très grandes avalanches, même en terrain peu raide']];
-const GUIDE='https://meteofrance.fr/sites/default/files/files/editorial/guide-avalanche-2025-meteo-france.pdf';
 const long=d=>jour(d,{weekday:'long',day:'numeric',month:'long'});
 const indice=n=>`Indice de risque ${NOMS[n||0].toLowerCase()}`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -101,7 +100,7 @@ function massif(b){
     vent:carteS(`Aperçu météo pour le ${long(b.validite)}`,para(b.meteo)+(b.vent.echeances.length?vent(b):''))};
   const al=perime(b)?'<p class="cle rouge">Ce bulletin n\'est plus valable.</p>':'';
   return `<div class="mC"><div class="page"><div>${tete}${al}</div>${coupe(b)}</div></div><div class="page blocs">${blocs.titre+`<div class="mur"><div>${blocs.sit+blocs.dec}</div><div>${blocs.pentes+blocs.sem}</div><div>${blocs.fr+blocs.vent}</div></div>`+blocs.suite}</div>`}
-function comprendre(){$('main').innerHTML=$('guide').innerHTML.replace('GUIDE',GUIDE);
+function comprendre(){$('main').innerHTML=$('guide').innerHTML;
   $('echelle').innerHTML=[5,4,3,2,1].map(n=>`<div class="niv" style="--c:${COUL[n]}"><h3>${picto(n,64)}${NOMS[n]}</h3><dl>${['Pentes instables','Déclenchement','Départs spontanés'].map((t,i)=>EAWS[n][i]?`<div><dt>${t}</dt><dd>${EAWS[n][i]}</dd></div>`:'<div></div>').join('')}</dl></div>`).join('');
   $('situations').innerHTML=[1,2,3,4,5,6].map(n=>`<li>${sat(n,56)}<b>${SAT[n]}</b></li>`).join('')}
 const ST=D.massifs.flatMap(m=>m.stations.map(s=>({t:`${s.nom} (${m.nom})`,m})));
