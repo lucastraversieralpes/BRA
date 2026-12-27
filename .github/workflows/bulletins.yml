@@ -8,6 +8,9 @@ on:
   schedule:
     - cron: '23 7 * * *'
       timezone: 'Europe/Paris'
+    # Le SLF publie à 8h et à 17h, AINEVA et Avalanche.report vers 17h.
+    - cron: '14 8 * * *'
+      timezone: 'Europe/Paris'
     - cron: '12,47 16 * * *'
       timezone: 'Europe/Paris'
     - cron: '23 17 * * *'

@@ -1,6 +1,6 @@
 # Risque d'avalanche
 
-Site indépendant qui présente les bulletins d'estimation du risque d'avalanche (BRA) de Météo-France pour les Alpes, les Pyrénées et la Corse. Seul le bulletin officiel de Météo-France fait foi.
+Site indépendant qui présente les bulletins d'estimation du risque d'avalanche (BRA) de Météo-France pour les Alpes, les Pyrénées et la Corse, et les bulletins officiels de la Suisse et des Alpes italiennes. Seuls les bulletins officiels font foi.
 
 ## Fonctionnement
 
@@ -28,4 +28,6 @@ Node 20 ou plus, sans dépendance.
 - `donnees/massifs.geojson` : contours officiels des massifs, Météo-France (API `liste-massifs`).
 - `donnees/france.json` : départements, IGN Admin Express, simplifiés par [france-geojson](https://github.com/gregoiredavid/france-geojson).
 - `donnees/stations.json` : domaines skiables, © contributeurs OpenStreetMap (ODbL), via [OpenSkiMap](https://openskimap.org), rattachés aux massifs par `donnees/stations-source.py`.
+- `donnees/voisins.json` : zones suisses et italiennes, [EAWS](https://gitlab.com/eaws/eaws-regions) (CC0) ; pays, Natural Earth (domaine public) ; stations, OpenStreetMap (ODbL). Fabriqué par `donnees/voisins-source.mjs`.
+- Bulletins suisses : [SLF](https://www.slf.ch), CC BY 4.0. Bulletins italiens : [AINEVA](https://bollettini.aineva.it) et [Avalanche.report](https://avalanche.report), CC BY 4.0. Lus par `voisins.mjs`, sans clé. La source doit rester citée sur chaque fiche.
 - `exemple-fictif.mjs` : bulletin fictif, réservé aux tests.
