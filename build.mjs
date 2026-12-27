@@ -37,7 +37,7 @@ await mkdir(new URL('pdf/', out), { recursive: true });
 async function massif(f) {
   const p = f.properties, id = p.code, region = p.mountain, k = region === 'Corse' ? 'corse' : region === 'Pyrénées' ? 'pyrenees' : 'alpes';
   const rings = f.geometry.coordinates.flat();
-  const m = { id, nom: NOMS[id] || p.title, region, carte: k, lat: +p.lat_center.toFixed(3), lon: +p.lon_center.toFixed(3), bas: p.ele_min, haut: p.ele_max, stations: stations[id] || [],
+  const m = { id, nom: NOMS[id] || p.title, region, carte: k, bas: p.ele_min, haut: p.ele_max, stations: stations[id] || [],
     d: rings.map(r => 'M' + r.map(q => P(q).join(' ')).join('L') + 'Z').join('') };
   // Étiquette : point intérieur le plus éloigné des bords.
   const R = rings.map(r => r.map(P)), all = R.flat(), xs = all.map(q => q[0]), ys = all.map(q => q[1]);

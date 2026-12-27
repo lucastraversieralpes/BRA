@@ -63,9 +63,7 @@ export function parseBulletin(xml, expectedId) {
     situations: [sat?.SAT1, sat?.SAT2].map(num).filter(n => n >= 1 && n <= 6),
     limites: { nord: pos(e?.attrs.LimiteNord), sud: pos(e?.attrs.LimiteSud) },
     fraiche: { alti: num(nf?.attrs.ALTITUDESS), jours: list(nf, 'NEIGE24H').map(a => ({ date: a.DATE.slice(0, 10), min: pos(a.SS24Min), max: pos(a.SS24Max) })) },
-    vent: { bas: num(me?.attrs.ALTITUDEVENT1), haut: num(me?.attrs.ALTITUDEVENT2), echeances: list(me, 'ECHEANCE').map(a => ({ date: a.DATE.slice(0, 16), f1: pos(a.FF1), d1: a.DD1, f2: pos(a.FF2), d2: a.DD2, iso: pos(a.ISO0), temps: num(a.TEMPSSENSIBLE), pluieNeige: pos(a.PLUIENEIGE), merNuages: pos(a.MERNUAGES) })) },
-    historique: (child(child(b, 'BSH'), 'ENNEIGEMENTS')?.children ?? []).filter(n => n.name === 'ENNEIGEMENT').map(n => ({ date: n.attrs.DATE.slice(0, 10),
-      niveaux: list(n, 'NIVEAU').map(a => ({ alti: num(a.ALTI), nord: pos(a.N), sud: pos(a.S) })) })),
+    vent: { bas: num(me?.attrs.ALTITUDEVENT1), haut: num(me?.attrs.ALTITUDEVENT2), echeances: list(me, 'ECHEANCE').map(a => ({ date: a.DATE.slice(0, 16), f1: pos(a.FF1), d1: a.DD1, f2: pos(a.FF2), d2: a.DD2, iso: pos(a.ISO0) })) },
     semaine: list(child(child(b, 'BSH'), 'RISQUES'), 'RISQUE').map(a => ({ date: a.DATE.slice(0, 10), niveau: level(a.RISQUEMAXI) })),
   };
 }
