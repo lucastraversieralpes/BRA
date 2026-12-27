@@ -28,5 +28,5 @@ Node 20 ou plus, sans dépendance.
 - `donnees/massifs.geojson` : contours officiels des massifs, Météo-France (API `liste-massifs`).
 - `donnees/france.json` : départements, IGN Admin Express, simplifiés par [france-geojson](https://github.com/gregoiredavid/france-geojson).
 - `donnees/stations.json` : domaines skiables, © contributeurs OpenStreetMap (ODbL), via [OpenSkiMap](https://openskimap.org), rattachés aux massifs par `donnees/stations-source.py`.
-- Météo des jours suivants : modèles Météo-France via [Open-Meteo](https://open-meteo.com) (CC BY 4.0), demandée par le navigateur du visiteur. Gratuit et sans clé pour un site non commercial, donc sans publicité ni abonnement.
+- Météo des stations : [Open-Meteo](https://open-meteo.com) (CC BY 4.0), demandée par le navigateur du visiteur. Gratuit et sans clé pour un site non commercial, donc sans publicité ni abonnement.
 - `exemple-fictif.mjs` : bulletin fictif, réservé aux tests.
