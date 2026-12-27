@@ -35,7 +35,8 @@ for r in csv.DictReader(open(sys.argv[1])):
     part = {k: v for k, v in part.items() if v >= .05}
     nom = NOMS.get(r['name'], r['name'])
     for k, v in part.items():
-        s = {'nom': nom, 'bas': int(r['min_elevation_m']), 'haut': int(r['max_elevation_m'])}
+        s = {'nom': nom, 'bas': int(r['min_elevation_m']), 'haut': int(r['max_elevation_m']),
+             'lat': round((min(p[1] for p in P) + max(p[1] for p in P)) / 2, 3), 'lon': round((min(p[0] for p in P) + max(p[0] for p in P)) / 2, 3)}
         if len(part) > 1: s['partiel'] = True
         out.setdefault(k, {}).setdefault(nom, s)
 json.dump({k: sorted(v.values(), key=lambda s: s['nom']) for k, v in sorted(out.items())}, open('donnees/stations.json', 'w'), ensure_ascii=False, indent=1)

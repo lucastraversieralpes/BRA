@@ -86,14 +86,16 @@ const meteo=b=>`${para(b.meteo)}${b.vent.echeances.length?`<div class="mto">${b.
 const ALTI=1800,JS={};
 const wmo=c=>c===0?['Ciel clair',0]:c===1?['Peu nuageux',1]:c===2?['Nuageux',1]:c===3?['Couvert',2]:c===45||c===48?['Brouillard',4]:c>=95?['Orages',2,'o']:c>=51?['Précipitations',2,'pn']:null;
 const deg=n=>String(Math.round(n)).replace('-','−');
-const suivants=b=>{const d=JS[b.id];if(!d?.time)return '';const auj=paris(new Date()).slice(0,10);
-  const l=d.time.map((date,i)=>({date,t:wmo(d.weather_code[i]),min:d.temperature_2m_min[i],max:d.temperature_2m_max[i],mm:d.precipitation_sum[i]})).filter(j=>j.date>b.validite.slice(0,10)&&j.date>=auj&&j.t&&[j.min,j.max,j.mm].every(Number.isFinite));
-  return l.length?`<div class="mto">${l.map(j=>`<div><h3>${jour(j.date,{weekday:'long',day:'numeric'})}</h3>${ciel(j.t)}<p class="tps">${j.t[0]}</p><dl><div><dt>Température</dt><dd>${deg(j.min)} / ${deg(j.max)} °C</dd></div><div><dt>Précipitations</dt><dd>${j.mm.toLocaleString('fr-FR',{maximumFractionDigits:1})} mm</dd></div></dl></div>`).join('')}</div><p class="note">Hors BERA. Modèles Météo-France (AROME, ARPEGE), via <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</p>`:''};
-const blocSuivants=b=>carteS(`Météo des jours suivants à ${ALTI} m`,suivants(b),'large');
+// Lieu de la prévision : une station, à ses altitudes basse et haute, ou le centre d'un massif.
+const lieuMeteo=(b,s)=>s?{k:b.id+'-'+slug(s.nom),lat:s.lat,lon:s.lon,alti:[s.bas,s.haut]}:{k:String(b.id),lat:b.lat,lon:b.lon,alti:[ALTI]};
+const suivants=(b,q)=>{const d=JS[q.k]?.d;if(!d)return '';const auj=paris(new Date()).slice(0,10),z=d.at(-1);
+  const l=z.time.map((date,i)=>({date,t:wmo(z.weather_code[i]),T:d.map(x=>[x.temperature_2m_min[i],x.temperature_2m_max[i]]),mm:z.precipitation_sum[i]})).filter(j=>j.date>b.validite.slice(0,10)&&j.date>=auj&&j.t&&[...j.T.flat(),j.mm].every(Number.isFinite));
+  return l.length?`<div class="mto">${l.map(j=>`<div><h3>${jour(j.date,{weekday:'long',day:'numeric'})}</h3>${ciel(j.t)}<p class="tps">${j.t[0]}</p><dl>${j.T.map(([a,c],i)=>`<div><dt>Température ${q.alti[i]} m</dt><dd>${deg(a)} / ${deg(c)} °C</dd></div>`).reverse().join('')}<div><dt>Précipitations</dt><dd>${j.mm.toLocaleString('fr-FR',{maximumFractionDigits:1})} mm</dd></div></dl></div>`).join('')}</div><p class="note">Hors BERA. Modèles Météo-France (AROME, ARPEGE), via <a href="https://open-meteo.com/">Open-Meteo</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>.</p>`:''};
+const blocSuivants=(b,s)=>carteS(`Météo des jours suivants${s?` : ${esc(s.nom)}`:''}`,suivants(b,lieuMeteo(b,s)),'large');
 // Sans réponse, le bloc reste absent. Une réponse sert une heure.
-async function chargeSuivants(b){const v=JS[b.id];if(v&&Date.now()-v.lu<36e5)return;JS[b.id]={lu:Date.now()};
-  try{const r=await fetch('https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:b.lat,longitude:b.lon,elevation:ALTI,models:'meteofrance_seamless',daily:'weather_code,temperature_2m_min,temperature_2m_max,precipitation_sum',timezone:'Europe/Paris',forecast_days:4}));
-    if(!r.ok)return;JS[b.id]={...(await r.json()).daily,lu:Date.now()};const c=document.querySelector(`[data-js="${b.id}"]`);if(c)c.innerHTML=blocSuivants(b)}catch{}}
+async function chargeSuivants(b,s){const q=lieuMeteo(b,s),v=JS[q.k];if(v&&Date.now()-v.lu<36e5)return;JS[q.k]={lu:Date.now()};
+  try{const n=q.alti,r=await fetch('https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:n.map(()=>q.lat).join(),longitude:n.map(()=>q.lon).join(),elevation:n.join(),cell_selection:'nearest',models:'meteofrance_seamless',daily:'weather_code,temperature_2m_min,temperature_2m_max,precipitation_sum',timezone:'Europe/Paris',forecast_days:4}));
+    if(!r.ok)return;const d=[await r.json()].flat().map(x=>x.daily);if(d.length!==n.length)return;JS[q.k]={d,lu:Date.now()};const c=document.querySelector(`[data-js="${q.k}"]`);if(c)c.innerHTML=blocSuivants(b,s)}catch{}}
 const cm=v=>v==null||v<0?'?':v+' cm';
 function enneigement(b){
   const H=b.historique,tous=H.flatMap(j=>j.niveaux.flatMap(n=>[n.nord||0,n.sud||0])),max=Math.max(50,...tous);
@@ -114,31 +116,34 @@ function massif(b){
   const dec=(t,x)=>carteS(t,para(x)),sit=b.situations.map(n=>`<div>${sat(n)}<b>${SAT[n]}</b></div>`).join('');
   const tete=`<p class="fil"><a href="#accueil">${esc(b.region)}</a></p><h1>${esc(b.nom)}</h1>
 <p class="est">Estimation des risques pour le <b>${long(b.validite)}</b></p>${b.redige?`<p class="red">Rédigé le ${dit(b.redige)}</p>`:''}
-<div class="gros">${picto(b.max||0,120)}<div><strong>${indice(b.max)}</strong>${b.commentaire?`<p>${esc(b.commentaire)}</p>`:`<ul>${[...b.niveaux].reverse().map(n=>`<li>${esc(lieu(n))} : <b>${n.niveau||'?'}${evo(n)}</b></li>`).join('')}</ul>`}</div></div>${officiel(b)}`;
+<div class="gros">${picto(b.max||0,120)}<div><strong>${indice(b.max)}</strong>${b.commentaire?`<p>${esc(b.commentaire)}</p>`:`<ul>${[...b.niveaux].reverse().map(n=>`<li>${esc(lieu(n))} : <b>${n.niveau||'?'}${evo(n)}</b></li>`).join('')}</ul>`}</div></div>${officiel(b)}<p class="vers"><a href="#meteo-${slug(b.nom)}">Enneigement et météo</a></p>`;
   const blocs={titre:b.titre||b.avis?`<section class="bl large une">${para(b.titre,b.avis)}</section>`:'',
     sit:carteS('Situation avalancheuse typique',sit&&`<div class="sits">${sit}</div>`),
     pentes:carteS('Les pentes les plus dangereuses',b.pentes?rose(b.pentes)+para(b.pentesTexte):'','cr'),
     dec:dec('Départs spontanés',b.naturel)+dec('Déclenchements provoqués',b.accidentel),
     suite:carteS(`Tendance du ${long(b.dateJ2||new Date(Date.parse(b.validite.slice(0,10))+864e5).toISOString())}`,`${b.j2?`<div class="j2">${picto(b.j2,54)}<b>${indice(b.j2)}</b></div>`:''}${para(b.commentaireJ2)}`,'large'),
-    sem:carteS("Risque d'avalanche des 7 derniers jours",b.semaine.length?semaine(b):''),
-    fr:carteS(b.fraiche.alti?`Précipitations à ${b.fraiche.alti} m`:'Précipitations',b.fraiche.jours.length?fraiche(b):''),
-    mto:carteS(`Aperçu météo pour le ${long(b.validite)}`,meteo(b),'large'),
-    enn:carteS('Épaisseur de neige hors-piste',b.neige.length?enneigement(b):'','large2'),
-    lim:carteS("Limite de l'enneigement",limite(b.limites))};
-  const al=perime(b)?'<p class="cle rouge">Ce bulletin n\'est plus valable.</p>':'';
-  return `<div class="mC"><div class="page"><div>${tete}${al}</div>${coupe(b)}</div></div><div class="page blocs">${blocs.titre+`<div class="mur"><div>${blocs.sit+blocs.dec}</div><div>${blocs.pentes+blocs.sem}</div></div><h2 class="mod">Enneigement et météo</h2>${blocs.mto}<div class="jsuiv" data-js="${b.id}">${blocSuivants(b)}</div>${blocs.enn}<div class="pile">${blocs.fr+blocs.lim}</div>`+blocs.suite}</div>`}
+    sem:carteS("Risque d'avalanche des 7 derniers jours",b.semaine.length?semaine(b):'')    };
+  return `<div class="mC"><div class="page"><div>${tete}${alerte(b)}</div>${coupe(b)}</div></div><div class="page blocs">${blocs.titre+`<div class="mur"><div>${blocs.sit+blocs.dec}</div><div>${blocs.pentes+blocs.sem}</div></div>`+blocs.suite}</div>`}
+/* Onglet Météo : liste des massifs, puis la page de chacun. */
+const alerte=b=>perime(b)?'<p class="cle rouge">Ce bulletin n\'est plus valable.</p>':'';
+const mini=b=>{if(b.indisponible||perime(b))return `<em>${b.indisponible?NOMS[0]:'Périmé'}</em>`;return `<span class="minis">${[12,18].map(h=>{const e=b.vent.echeances.find(x=>+x.date.slice(11,13)===h),t=TEMPS[e?.temps];return t?`<i role="img" aria-label="${PER[h]} : ${t[0]}" title="${PER[h]} : ${t[0]}">${ciel(t)}</i>`:''}).join('')}</span>`};
+const listeMeteo=()=>`<div class="mC mM"><div class="page"><div><h1>Enneigement et météo</h1>${commune().replace('Estimation des risques','Aperçu météo')}<form class="rech" role="search"><input id="station-meteo" type="search" list="stations" placeholder="Rechercher une station" aria-label="Rechercher une station" autocomplete="off"><button class="bt">Rechercher</button><p id="erreur-meteo" role="alert" hidden>Aucune station trouvée</p></form></div></div></div><div class="page"><h2 class="mod">Massifs</h2><p class="note tete">Matin et après-midi</p><div class="regs">${REG.map(r=>`<section class="reg"><h2>${r}</h2><ul class="liste">${de(r).map(m=>`<li><a href="#meteo-${slug(m.nom)}"><span>${esc(m.nom)}</span>${mini(m)}</a></li>`).join('')}</ul></section>`).join('')}</div></div>`;
+const lienS=(m,s)=>`#meteo-${slug(m.nom)}/${slug(s.nom)}`;
+function pageMeteo(b,s){if(b.indisponible)return massif(b);
+  return `<div class="mC mM"><div class="page"><div><p class="fil"><a href="#meteo">Enneigement et météo</a>${s?` / <a href="#meteo-${slug(b.nom)}">${esc(b.nom)}</a>`:''}</p><h1>${esc(s?s.nom:b.nom)}</h1>${s?`<p class="red">${s.bas} à ${s.haut} m</p><p class="red">Massif : ${esc(b.nom)}</p>`:''}<p class="lien"><a class="bt" href="#${slug(b.nom)}">${picto(niv(b),30)}Risque d'avalanche</a></p>${alerte(b)}</div></div></div><div class="page blocs"><div class="jsuiv" data-js="${lieuMeteo(b,s).k}">${blocSuivants(b,s)}</div><h2 class="mod">BERA du massif : ${esc(b.nom)}</h2>${carteS(`Aperçu météo pour le ${long(b.validite)}`,meteo(b),'large')}${carteS('Épaisseur de neige hors-piste',b.neige.length?enneigement(b):'','large2')}<div class="pile">${carteS(b.fraiche.alti?`Précipitations à ${b.fraiche.alti} m`:'Précipitations',b.fraiche.jours.length?fraiche(b):'')+carteS("Limite de l'enneigement",limite(b.limites))}</div>${s?'':carteS('Stations',b.stations.length?`<ul class="puces">${b.stations.map(x=>`<li><a href="${lienS(b,x)}">${esc(x.nom)}</a></li>`).join('')}</ul>`:'','large')}</div>`}
 function comprendre(){$('main').innerHTML=$('guide').innerHTML.replace('GUIDE',GUIDE);
   $('echelle').innerHTML=[5,4,3,2,1].map(n=>`<li>${picto(n,64)}<b>${NOMS[n]}</b></li>`).join('');
   $('situations').innerHTML=[1,2,3,4,5,6].map(n=>`<li>${sat(n,56)}<b>${SAT[n]}</b></li>`).join('')}
-const ST=D.massifs.flatMap(m=>m.stations.map(s=>({t:`${s.nom} (${m.nom})`,m})));
+const ST=D.massifs.flatMap(m=>m.stations.map(s=>({t:`${s.nom} (${m.nom})`,m,s})));
 $('stations').innerHTML=ST.map(s=>`<option value="${esc(s.t)}">`).join('');
-const cherche=()=>{const c=$('station'),v=c.value.trim(),q=slug(v),e=$('erreur');e.hidden=true;if(!v)return;
-  const m=ST.find(s=>s.t===v)?.m||(q.length>2&&(ST.find(s=>slug(s.t).startsWith(q))?.m||ST.find(s=>slug(s.t).includes(q))?.m||D.massifs.find(m=>slug(m.nom).includes(q))));
-  if(m){c.value='';c.blur();location.hash=slug(m.nom)}else e.hidden=false};
-$('recherche').onsubmit=e=>{e.preventDefault();cherche()};$('station').onchange=cherche;$('station').oninput=()=>{$('erreur').hidden=true};
-function draw(haut){const h=location.hash.slice(1)||'accueil',m=D.massifs.find(x=>slug(x.nom)===h),p=m?'':h==='comprendre'?h:'accueil';
-  if(m){$('main').innerHTML=massif(m);if(!m.indisponible)chargeSuivants(m)}else if(p==='comprendre')comprendre();else {$('main').innerHTML=accueil();zoom(zone,1)}
-  document.title=(m?m.nom+' : ':p==='comprendre'?'Comprendre : ':'')+'Bulletin d’estimation des risques d’avalanche';document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.p===p));
+const cherche=(c=$('station'),e=$('erreur'))=>{const v=c.value.trim(),q=slug(v);e.hidden=true;if(!v)return;
+  const x=ST.find(s=>s.t===v)||(q.length>2&&(ST.find(s=>slug(s.t).startsWith(q))||ST.find(s=>slug(s.s.nom).includes(q)))),m=x?.m||(q.length>2&&D.massifs.find(m=>slug(m.nom).includes(q)));
+  if(m){c.value='';c.blur();location.hash=location.hash.startsWith('#meteo')?(x?lienS(x.m,x.s):'#meteo-'+slug(m.nom)):slug(m.nom)}else e.hidden=false};
+$('recherche').onsubmit=e=>{e.preventDefault();cherche()};$('station').onchange=()=>cherche();$('station').oninput=()=>{$('erreur').hidden=true};
+function draw(haut){const h=location.hash.slice(1)||'accueil',mt=/^meteo(-|$)/.test(h),[nm,ns]=(mt?h.slice(6):h).split('/'),m=D.massifs.find(x=>slug(x.nom)===nm),s=mt&&ns?m?.stations.find(x=>slug(x.nom)===ns):undefined,p=mt?'meteo':m?'':h==='comprendre'?h:'accueil';
+  if(mt&&m){$('main').innerHTML=pageMeteo(m,s);if(!m.indisponible)chargeSuivants(m,s)}else if(mt){const v=$('station-meteo')?.value||'';$('main').innerHTML=listeMeteo();const c=$('station-meteo'),va=()=>cherche(c,$('erreur-meteo'));c.value=v;c.onchange=va;c.form.onsubmit=e=>{e.preventDefault();va()}}else if(m)$('main').innerHTML=massif(m);else if(p==='comprendre')comprendre();else {$('main').innerHTML=accueil();zoom(zone,1)}
+  document.title=mt?(m?(s||m).nom+' : ':'')+'Enneigement et météo':(m?m.nom+' : ':p==='comprendre'?'Comprendre : ':'')+'Bulletin d’estimation des risques d’avalanche';document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.p===p));
+  $('recherche').hidden=mt&&!m;
   if(haut)scrollTo(0,0)}
 addEventListener('hashchange',()=>draw(1));draw();
 // Une page restée ouverte doit signaler un bulletin devenu périmé.

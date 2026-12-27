@@ -3,222 +3,306 @@
   {
    "nom": "Abondance",
    "bas": 920,
-   "haut": 1689
+   "haut": 1689,
+   "lat": 46.283,
+   "lon": 6.726
   },
   {
    "nom": "Avoriaz",
    "bas": 1156,
-   "haut": 2224
+   "haut": 2224,
+   "lat": 46.19,
+   "lon": 6.759
   },
   {
    "nom": "Bernex",
    "bas": 995,
-   "haut": 1870
+   "haut": 1870,
+   "lat": 46.351,
+   "lon": 6.703
   },
   {
    "nom": "Châtel",
    "bas": 1127,
-   "haut": 2094
+   "haut": 2094,
+   "lat": 46.242,
+   "lon": 6.817
   },
   {
    "nom": "Grand Massif (Flaine, Samoëns, Morillon, Les Carroz, Sixt)",
    "bas": 687,
-   "haut": 2484
+   "haut": 2484,
+   "lat": 46.032,
+   "lon": 6.691
   },
   {
    "nom": "Hirmentaz - Les Habères",
    "bas": 940,
-   "haut": 1604
+   "haut": 1604,
+   "lat": 46.241,
+   "lon": 6.509
   },
   {
    "nom": "La Chapelle d'Abondance",
    "bas": 994,
-   "haut": 1797
+   "haut": 1797,
+   "lat": 46.292,
+   "lon": 6.799
   },
   {
    "nom": "Les Gets",
    "bas": 1114,
-   "haut": 1816
+   "haut": 1816,
+   "lat": 46.15,
+   "lon": 6.676
   },
   {
    "nom": "Massif des Brasses",
    "bas": 1099,
-   "haut": 1491
+   "haut": 1491,
+   "lat": 46.196,
+   "lon": 6.468
   },
   {
    "nom": "Morzine",
    "bas": 984,
-   "haut": 1985
+   "haut": 1985,
+   "lat": 46.159,
+   "lon": 6.703
   },
   {
    "nom": "Praz de Lys Sommand",
    "bas": 1246,
-   "haut": 1960
+   "haut": 1960,
+   "lat": 46.152,
+   "lon": 6.571
   },
   {
    "nom": "Roc d'Enfer",
    "bas": 947,
-   "haut": 1793
+   "haut": 1793,
+   "lat": 46.209,
+   "lon": 6.591
   },
   {
    "nom": "Thollon-les-Mémises",
    "bas": 1078,
-   "haut": 1873
+   "haut": 1873,
+   "lat": 46.38,
+   "lon": 6.722
   }
  ],
  "2": [
   {
    "nom": "La Clusaz",
    "bas": 1030,
-   "haut": 2476
+   "haut": 2476,
+   "lat": 45.887,
+   "lon": 6.435
   },
   {
    "nom": "La Giettaz - Combloux (Portes du Mont-Blanc)",
    "bas": 1031,
-   "haut": 1925
+   "haut": 1925,
+   "lat": 45.881,
+   "lon": 6.585
   },
   {
    "nom": "Le Grand-Bornand",
    "bas": 931,
-   "haut": 2027
+   "haut": 2027,
+   "lat": 45.964,
+   "lon": 6.472
   },
   {
    "nom": "Le Reposoir",
    "bas": 978,
-   "haut": 1081
+   "haut": 1081,
+   "lat": 46.008,
+   "lon": 6.534
   },
   {
    "nom": "Mont Saxonnex",
    "bas": 1037,
-   "haut": 1544
+   "haut": 1544,
+   "lat": 46.037,
+   "lon": 6.497
   },
   {
    "nom": "Montmin - Col de la Forclaz",
    "bas": 1104,
-   "haut": 1190
+   "haut": 1190,
+   "lat": 45.806,
+   "lon": 6.249
   },
   {
    "nom": "Romme",
    "bas": 1193,
-   "haut": 1404
+   "haut": 1404,
+   "lat": 46.028,
+   "lon": 6.578
   }
  ],
  "3": [
   {
    "nom": "Balme - Vallorcine",
    "bas": 1262,
-   "haut": 2252
+   "haut": 2252,
+   "lat": 46.024,
+   "lon": 6.953
   },
   {
    "nom": "Brévent/Flégère (Chamonix)",
    "bas": 1047,
-   "haut": 2486
+   "haut": 2486,
+   "lat": 45.95,
+   "lon": 6.866
   },
   {
    "nom": "Les Contamines",
    "bas": 1158,
-   "haut": 2444
+   "haut": 2444,
+   "lat": 45.791,
+   "lon": 6.685
   },
   {
    "nom": "Les Grands Montets",
    "bas": 1234,
-   "haut": 2768
+   "haut": 2768,
+   "lat": 45.964,
+   "lon": 6.945
   },
   {
    "nom": "Les Houches - Saint-Gervais",
    "bas": 978,
-   "haut": 1887
+   "haut": 1887,
+   "lat": 45.882,
+   "lon": 6.748
   },
   {
    "nom": "Les Planards (Chamonix)",
    "bas": 1053,
-   "haut": 1242
+   "haut": 1242,
+   "lat": 45.925,
+   "lon": 6.884
   },
   {
    "nom": "Megève",
    "bas": 820,
-   "haut": 2371
+   "haut": 2371,
+   "lat": 45.846,
+   "lon": 6.659
   },
   {
    "nom": "Passy - Plaine Joux",
    "bas": 1329,
-   "haut": 1722
+   "haut": 1722,
+   "lat": 45.954,
+   "lon": 6.751
   },
   {
    "nom": "Praz-sur-Arly",
    "bas": 1008,
-   "haut": 1979
+   "haut": 1979,
+   "lat": 45.819,
+   "lon": 6.579
   }
  ],
  "4": [
   {
    "nom": "Aillon-Margériaz",
    "bas": 1386,
-   "haut": 1830
+   "haut": 1830,
+   "lat": 45.638,
+   "lon": 6.051
   },
   {
    "nom": "La Féclaz",
    "bas": 1296,
-   "haut": 1529
+   "haut": 1529,
+   "lat": 45.641,
+   "lon": 5.989
   },
   {
    "nom": "Le Revard",
    "bas": 1275,
-   "haut": 1548
+   "haut": 1548,
+   "lat": 45.673,
+   "lon": 6.011
   },
   {
    "nom": "Le Semnoz",
    "bas": 1412,
-   "haut": 1693
+   "haut": 1693,
+   "lat": 45.796,
+   "lon": 6.102
   }
  ],
  "5": [
   {
    "nom": "Arêches Beaufort",
    "bas": 1022,
-   "haut": 2319
+   "haut": 2319,
+   "lat": 45.663,
+   "lon": 6.548
   },
   {
    "nom": "Crest-Voland Cohennoz",
    "bas": 1217,
-   "haut": 1607
+   "haut": 1607,
+   "lat": 45.789,
+   "lon": 6.517
   },
   {
    "nom": "Flumet",
    "bas": 1029,
-   "haut": 1563
+   "haut": 1563,
+   "lat": 45.818,
+   "lon": 6.553
   },
   {
    "nom": "Les Saisies",
    "bas": 1181,
-   "haut": 2045
+   "haut": 2045,
+   "lat": 45.763,
+   "lon": 6.534
   },
   {
    "nom": "Notre-Dame-de-Bellecombe",
    "bas": 1136,
-   "haut": 2048
+   "haut": 2048,
+   "lat": 45.796,
+   "lon": 6.553
   }
  ],
  "6": [
   {
    "nom": "La Rosière",
    "bas": 1192,
-   "haut": 2799
+   "haut": 2799,
+   "lat": 45.641,
+   "lon": 6.864
   },
   {
    "nom": "Les Arcs",
    "bas": 1222,
-   "haut": 3205
+   "haut": 3205,
+   "lat": 45.571,
+   "lon": 6.807
   },
   {
    "nom": "Sainte-Foy Tarentaise",
    "bas": 1509,
-   "haut": 2620
+   "haut": 2620,
+   "lat": 45.58,
+   "lon": 6.912
   },
   {
    "nom": "Tignes - Val d'Isère",
    "bas": 1559,
    "haut": 3447,
+   "lat": 45.457,
+   "lon": 6.966,
    "partiel": true
   }
  ],
@@ -226,195 +310,267 @@
   {
    "nom": "Col de Marcieu",
    "bas": 1022,
-   "haut": 1270
+   "haut": 1270,
+   "lat": 45.346,
+   "lon": 5.903
   },
   {
    "nom": "Col de Porte",
    "bas": 1226,
-   "haut": 1327
+   "haut": 1327,
+   "lat": 45.291,
+   "lon": 5.769
   },
   {
    "nom": "Le Granier",
    "bas": 996,
-   "haut": 1408
+   "haut": 1408,
+   "lat": 45.461,
+   "lon": 5.907
   },
   {
    "nom": "Le Sappey-en-Chartreuse",
    "bas": 969,
-   "haut": 1104
+   "haut": 1104,
+   "lat": 45.252,
+   "lon": 5.782
   },
   {
    "nom": "Les Egaux - St Hugues",
    "bas": 949,
-   "haut": 1081
+   "haut": 1081,
+   "lat": 45.314,
+   "lon": 5.801
   },
   {
    "nom": "Les Entremonts",
    "bas": 1105,
-   "haut": 1425
+   "haut": 1425,
+   "lat": 45.471,
+   "lon": 5.863
   },
   {
    "nom": "Saint-Hilaire-du-Touvet",
    "bas": 974,
-   "haut": 1318
+   "haut": 1318,
+   "lat": 45.314,
+   "lon": 5.879
   },
   {
    "nom": "Saint-Pierre-de-Chartreuse",
    "bas": 1083,
-   "haut": 1743
+   "haut": 1743,
+   "lat": 45.356,
+   "lon": 5.834
   }
  ],
  "8": [
   {
    "nom": "Chamrousse",
    "bas": 1411,
-   "haut": 2246
+   "haut": 2246,
+   "lat": 45.113,
+   "lon": 5.89
   },
   {
    "nom": "Le Collet d'Allevard",
    "bas": 1421,
-   "haut": 2084
+   "haut": 2084,
+   "lat": 45.396,
+   "lon": 6.129
   },
   {
    "nom": "Les 7 Laux",
    "bas": 1333,
-   "haut": 2372
+   "haut": 2372,
+   "lat": 45.26,
+   "lon": 6.024
   },
   {
    "nom": "Stade des Neiges du Barioz",
    "bas": 1366,
-   "haut": 1693
+   "haut": 1693,
+   "lat": 45.33,
+   "lon": 6.055
   }
  ],
  "9": [
   {
    "nom": "Albiez-Montrond",
    "bas": 1490,
-   "haut": 2012
+   "haut": 2012,
+   "lat": 45.211,
+   "lon": 6.349
   },
   {
    "nom": "Les Karellis",
    "bas": 1550,
-   "haut": 2484
+   "haut": 2484,
+   "lat": 45.216,
+   "lon": 6.4
   },
   {
    "nom": "Les Sybelles (La Toussuire, Le Corbier, Saint-Sorlin)",
    "bas": 1083,
-   "haut": 2587
+   "haut": 2587,
+   "lat": 45.237,
+   "lon": 6.237
   },
   {
    "nom": "Valloire - Valmeinier",
    "bas": 1406,
-   "haut": 2738
+   "haut": 2738,
+   "lat": 45.165,
+   "lon": 6.466
   }
  ],
  "10": [
   {
    "nom": "Courchevel",
    "bas": 1258,
-   "haut": 2695
+   "haut": 2695,
+   "lat": 45.403,
+   "lon": 6.632
   },
   {
    "nom": "La Plagne",
    "bas": 1217,
-   "haut": 3058
+   "haut": 3058,
+   "lat": 45.509,
+   "lon": 6.696
   },
   {
    "nom": "Les Ménuires",
    "bas": 1386,
-   "haut": 2838
+   "haut": 2838,
+   "lat": 45.332,
+   "lon": 6.539
   },
   {
    "nom": "Méribel",
    "bas": 1132,
-   "haut": 2920
+   "haut": 2920,
+   "lat": 45.376,
+   "lon": 6.576
   },
   {
    "nom": "Orelle",
    "bas": 2338,
-   "haut": 3221
+   "haut": 3221,
+   "lat": 45.254,
+   "lon": 6.577
   },
   {
    "nom": "Pralognan-la-Vanoise",
    "bas": 1406,
-   "haut": 2336
+   "haut": 2336,
+   "lat": 45.384,
+   "lon": 6.734
   },
   {
    "nom": "Saint-François-Longchamp",
    "bas": 1761,
-   "haut": 2516
+   "haut": 2516,
+   "lat": 45.43,
+   "lon": 6.381
   },
   {
    "nom": "Tignes - Val d'Isère",
    "bas": 1559,
    "haut": 3447,
+   "lat": 45.457,
+   "lon": 6.966,
    "partiel": true
   },
   {
    "nom": "Val Thorens",
    "bas": 1822,
-   "haut": 3175
+   "haut": 3175,
+   "lat": 45.29,
+   "lon": 6.576
   },
   {
    "nom": "Valmorel",
    "bas": 1219,
-   "haut": 2399
+   "haut": 2399,
+   "lat": 45.451,
+   "lon": 6.427
   }
  ],
  "11": [
   {
    "nom": "Aussois",
    "bas": 1532,
-   "haut": 2680
+   "haut": 2680,
+   "lat": 45.251,
+   "lon": 6.737
   },
   {
    "nom": "Bessans",
    "bas": 1706,
-   "haut": 1842
+   "haut": 1842,
+   "lat": 45.325,
+   "lon": 6.993
   },
   {
    "nom": "Bonneval-sur-Arc",
    "bas": 1794,
-   "haut": 2948
+   "haut": 2948,
+   "lat": 45.361,
+   "lon": 7.057
   },
   {
    "nom": "La Norma",
    "bas": 1352,
-   "haut": 2723
+   "haut": 2723,
+   "lat": 45.19,
+   "lon": 6.713
   },
   {
    "nom": "Tignes - Val d'Isère",
    "bas": 1559,
    "haut": 3447,
+   "lat": 45.457,
+   "lon": 6.966,
    "partiel": true
   },
   {
    "nom": "Val Cenis",
    "bas": 1306,
-   "haut": 2737
+   "haut": 2737,
+   "lat": 45.271,
+   "lon": 6.881
   },
   {
    "nom": "Valfréjus",
    "bas": 1552,
-   "haut": 2724
+   "haut": 2724,
+   "lat": 45.158,
+   "lon": 6.661
   }
  ],
  "12": [
   {
    "nom": "Alpe d'Huez",
    "bas": 1124,
-   "haut": 3306
+   "haut": 3306,
+   "lat": 45.109,
+   "lon": 6.086
   },
   {
    "nom": "La Grave",
    "bas": 1457,
    "haut": 3543,
+   "lat": 45.019,
+   "lon": 6.279,
    "partiel": true
   },
   {
    "nom": "Le Chazelet",
    "bas": 1730,
-   "haut": 2159
+   "haut": 2159,
+   "lat": 45.057,
+   "lon": 6.282
   }
  ],
  "13": [
@@ -422,6 +578,8 @@
    "nom": "Montgenèvre",
    "bas": 1795,
    "haut": 2581,
+   "lat": 44.928,
+   "lon": 6.729,
    "partiel": true
   }
  ],
@@ -429,82 +587,112 @@
   {
    "nom": "Autrans - Grand domaine la Sure",
    "bas": 1262,
-   "haut": 1605
+   "haut": 1605,
+   "lat": 45.228,
+   "lon": 5.587
   },
   {
    "nom": "Font d'Urle Chaud Clapier",
    "bas": 1273,
-   "haut": 1541
+   "haut": 1541,
+   "lat": 44.91,
+   "lon": 5.323
   },
   {
    "nom": "Gresse en Vercors",
    "bas": 1247,
-   "haut": 1696
+   "haut": 1696,
+   "lat": 44.887,
+   "lon": 5.54
   },
   {
    "nom": "Les Coulmes",
    "bas": 1064,
-   "haut": 1226
+   "haut": 1226,
+   "lat": 45.138,
+   "lon": 5.485
   },
   {
    "nom": "Montagnes de Lans",
    "bas": 1374,
-   "haut": 1789
+   "haut": 1789,
+   "lat": 45.11,
+   "lon": 5.617
   },
   {
    "nom": "Méaudre",
    "bas": 1003,
-   "haut": 1573
+   "haut": 1573,
+   "lat": 45.123,
+   "lon": 5.507
   },
   {
    "nom": "Station du Col de Rousset",
    "bas": 1256,
-   "haut": 1692
+   "haut": 1692,
+   "lat": 44.835,
+   "lon": 5.423
   },
   {
    "nom": "Villard de Lans - Corrençon",
    "bas": 1108,
-   "haut": 2055
+   "haut": 2055,
+   "lat": 45.026,
+   "lon": 5.55
   }
  ],
  "15": [
   {
    "nom": "Domaine Alpin du Col d'Ornon",
    "bas": 1332,
-   "haut": 1867
+   "haut": 1867,
+   "lat": 45.022,
+   "lon": 5.977
   },
   {
    "nom": "L'Alpe du Grand Serre",
    "bas": 1363,
-   "haut": 2166
+   "haut": 2166,
+   "lat": 45.008,
+   "lon": 5.845
   },
   {
    "nom": "La Grave",
    "bas": 1457,
    "haut": 3543,
+   "lat": 45.019,
+   "lon": 6.279,
    "partiel": true
   },
   {
    "nom": "Les Deux Alpes",
    "bas": 1284,
-   "haut": 3511
+   "haut": 3511,
+   "lat": 45.009,
+   "lon": 6.171
   }
  ],
  "16": [
   {
    "nom": "Pelvoux-Vallouise",
    "bas": 1231,
-   "haut": 2219
+   "haut": 2219,
+   "lat": 44.861,
+   "lon": 6.473
   },
   {
    "nom": "Puy-Saint-Vincent",
    "bas": 1411,
-   "haut": 2664
+   "haut": 2664,
+   "lat": 44.813,
+   "lon": 6.479
   },
   {
    "nom": "Serre-Chevalier",
    "bas": 1219,
-   "haut": 2765
+   "haut": 2765,
+   "lat": 44.924,
+   "lon": 6.558
   }
  ],
  "17": [
@@ -512,363 +700,493 @@
    "nom": "Montgenèvre",
    "bas": 1795,
    "haut": 2581,
+   "lat": 44.928,
+   "lon": 6.729,
    "partiel": true
   },
   {
    "nom": "Queyras - Aiguilles",
    "bas": 1449,
-   "haut": 1472
+   "haut": 1472,
+   "lat": 44.774,
+   "lon": 6.875
   },
   {
    "nom": "Queyras - Arvieux",
    "bas": 1692,
-   "haut": 2105
+   "haut": 2105,
+   "lat": 44.785,
+   "lon": 6.737
   },
   {
    "nom": "Queyras - Ceillac",
    "bas": 1652,
-   "haut": 2449
+   "haut": 2449,
+   "lat": 44.654,
+   "lon": 6.796
   },
   {
    "nom": "Queyras - Haut-Guil (Abriès)",
    "bas": 1549,
-   "haut": 2400
+   "haut": 2400,
+   "lat": 44.791,
+   "lon": 6.955
   },
   {
    "nom": "Queyras - Molines/Saint-Véran",
    "bas": 1739,
-   "haut": 2805
+   "haut": 2805,
+   "lat": 44.71,
+   "lon": 6.869
   }
  ],
  "18": [
   {
    "nom": "Dévoluy",
    "bas": 1458,
-   "haut": 2494
+   "haut": 2494,
+   "lat": 44.67,
+   "lon": 5.908
   },
   {
    "nom": "Laye-en-Champsaur",
    "bas": 1301,
-   "haut": 1831
+   "haut": 1831,
+   "lat": 44.636,
+   "lon": 6.061
   },
   {
    "nom": "Lus la Jarjatte",
    "bas": 1180,
-   "haut": 1519
+   "haut": 1519,
+   "lat": 44.672,
+   "lon": 5.771
   }
  ],
  "19": [
   {
    "nom": "Ancelle",
    "bas": 1323,
-   "haut": 1798
+   "haut": 1798,
+   "lat": 44.619,
+   "lon": 6.218
   },
   {
    "nom": "Chaillol",
    "bas": 1457,
-   "haut": 1929
+   "haut": 1929,
+   "lat": 44.691,
+   "lon": 6.16
   },
   {
    "nom": "Orcières Merlette",
    "bas": 1826,
-   "haut": 2731
+   "haut": 2731,
+   "lat": 44.715,
+   "lon": 6.328
   },
   {
    "nom": "Saint-Léger-les-Mélèzes",
    "bas": 1263,
-   "haut": 1983
+   "haut": 1983,
+   "lat": 44.646,
+   "lon": 6.216
   },
   {
    "nom": "Serre Eyraud",
    "bas": 1462,
-   "haut": 1990
+   "haut": 1990,
+   "lat": 44.672,
+   "lon": 6.283
   }
  ],
  "20": [
   {
    "nom": "Crévoux",
    "bas": 1615,
-   "haut": 2537
+   "haut": 2537,
+   "lat": 44.539,
+   "lon": 6.623
   },
   {
    "nom": "Les Orres",
    "bas": 1554,
-   "haut": 2700
+   "haut": 2700,
+   "lat": 44.483,
+   "lon": 6.569
   },
   {
    "nom": "Réallon",
    "bas": 1553,
-   "haut": 2111
+   "haut": 2111,
+   "lat": 44.588,
+   "lon": 6.35
   },
   {
    "nom": "Vars - Risoul",
    "bas": 1632,
-   "haut": 2722
+   "haut": 2722,
+   "lat": 44.59,
+   "lon": 6.653
   }
  ],
  "21": [
   {
    "nom": "Larche",
    "bas": 1685,
-   "haut": 1854
+   "haut": 1854,
+   "lat": 44.452,
+   "lon": 6.852
   },
   {
    "nom": "Le Sauze - Super-Sauze",
    "bas": 1374,
-   "haut": 2388
+   "haut": 2388,
+   "lat": 44.353,
+   "lon": 6.697
   },
   {
    "nom": "Montclar",
    "bas": 1334,
-   "haut": 2465
+   "haut": 2465,
+   "lat": 44.402,
+   "lon": 6.381
   },
   {
    "nom": "Pra-Loup",
    "bas": 1495,
-   "haut": 2497
+   "haut": 2497,
+   "lat": 44.355,
+   "lon": 6.583
   },
   {
    "nom": "Sainte-Anne la Condamine",
    "bas": 1835,
-   "haut": 2409
+   "haut": 2409,
+   "lat": 44.46,
+   "lon": 6.709
   }
  ],
  "22": [
   {
    "nom": "Auron",
    "bas": 1597,
-   "haut": 2445
+   "haut": 2445,
+   "lat": 44.23,
+   "lon": 6.911
   },
   {
    "nom": "Roubion-Les-Buisses",
    "bas": 1421,
-   "haut": 1909
+   "haut": 1909,
+   "lat": 44.075,
+   "lon": 7.033
   },
   {
    "nom": "Val Pelens",
    "bas": 1594,
-   "haut": 1682
+   "haut": 1682,
+   "lat": 44.154,
+   "lon": 6.739
   },
   {
    "nom": "Val d'Allos - La Foux",
    "bas": 1702,
-   "haut": 2592
+   "haut": 2592,
+   "lat": 44.301,
+   "lon": 6.564
   },
   {
    "nom": "Val d'Allos - Le Seignus",
    "bas": 1514,
-   "haut": 2415
+   "haut": 2415,
+   "lat": 44.231,
+   "lon": 6.607
   },
   {
    "nom": "Valberg",
    "bas": 1414,
-   "haut": 2012
+   "haut": 2012,
+   "lat": 44.079,
+   "lon": 6.953
   }
  ],
  "23": [
   {
    "nom": "Isola 2000",
    "bas": 1828,
-   "haut": 2601
+   "haut": 2601,
+   "lat": 44.183,
+   "lon": 7.149
   },
   {
    "nom": "La Colmiane",
    "bas": 1431,
-   "haut": 1787
+   "haut": 1787,
+   "lat": 44.064,
+   "lon": 7.224
   },
   {
    "nom": "Turini - Camp d'Argent",
    "bas": 1741,
-   "haut": 1922
+   "haut": 1922,
+   "lat": 43.99,
+   "lon": 7.404
   }
  ],
  "40": [
   {
    "nom": "Asco",
    "bas": 1423,
-   "haut": 1497
+   "haut": 1497,
+   "lat": 42.402,
+   "lon": 8.921
   },
   {
    "nom": "Vergio",
    "bas": 1401,
-   "haut": 1416
+   "haut": 1416,
+   "lat": 42.286,
+   "lon": 8.889
   }
  ],
  "41": [
   {
    "nom": "Ghisoni",
    "bas": 1592,
-   "haut": 1871
+   "haut": 1871,
+   "lat": 42.078,
+   "lon": 9.145
   },
   {
    "nom": "Val d'Ese",
    "bas": 1613,
-   "haut": 1811
+   "haut": 1811,
+   "lat": 42.002,
+   "lon": 9.126
   }
  ],
  "64": [
   {
    "nom": "La Pierre Saint-Martin",
    "bas": 1519,
-   "haut": 2146
+   "haut": 2146,
+   "lat": 42.976,
+   "lon": -0.742
   }
  ],
  "65": [
   {
    "nom": "Artouste",
    "bas": 1775,
-   "haut": 2038
+   "haut": 2038,
+   "lat": 42.898,
+   "lon": -0.387
   },
   {
    "nom": "Gourette",
    "bas": 1353,
-   "haut": 2453
+   "haut": 2453,
+   "lat": 42.946,
+   "lon": -0.336
   }
  ],
  "66": [
   {
    "nom": "Cauterets Cirque du Lys",
    "bas": 1725,
-   "haut": 2420
+   "haut": 2420,
+   "lat": 42.883,
+   "lon": -0.164
   },
   {
    "nom": "Cauterets Pont d'Espagne",
    "bas": 1507,
-   "haut": 1746
+   "haut": 1746,
+   "lat": 42.847,
+   "lon": -0.159
   },
   {
    "nom": "Gavarnie-Gèdre",
    "bas": 1818,
-   "haut": 2283
+   "haut": 2283,
+   "lat": 42.724,
+   "lon": -0.038
   },
   {
    "nom": "Grand Tourmalet",
    "bas": 1459,
-   "haut": 2464
+   "haut": 2464,
+   "lat": 42.904,
+   "lon": 0.135
   },
   {
    "nom": "Hautacam",
    "bas": 1499,
-   "haut": 1726
+   "haut": 1726,
+   "lat": 42.971,
+   "lon": 0.001
   },
   {
    "nom": "Luz-Ardiden",
    "bas": 1690,
-   "haut": 2485
+   "haut": 2485,
+   "lat": 42.884,
+   "lon": -0.07
   },
   {
    "nom": "Piau-Engaly",
    "bas": 1762,
-   "haut": 2527
+   "haut": 2527,
+   "lat": 42.777,
+   "lon": 0.157
   }
  ],
  "67": [
   {
    "nom": "Peyragudes",
    "bas": 1389,
-   "haut": 2360
+   "haut": 2360,
+   "lat": 42.78,
+   "lon": 0.456
   },
   {
    "nom": "Saint-Lary",
    "bas": 1595,
-   "haut": 2462
+   "haut": 2462,
+   "lat": 42.825,
+   "lon": 0.252
   },
   {
    "nom": "Val-Louron",
    "bas": 1442,
-   "haut": 2071
+   "haut": 2071,
+   "lat": 42.785,
+   "lon": 0.384
   }
  ],
  "68": [
   {
    "nom": "Bourg d'Oueil",
    "bas": 1321,
-   "haut": 1424
+   "haut": 1424,
+   "lat": 42.858,
+   "lon": 0.494
   },
   {
    "nom": "Superbagnères",
    "bas": 1463,
-   "haut": 2122
+   "haut": 2122,
+   "lat": 42.766,
+   "lon": 0.563
   }
  ],
  "69": [
   {
    "nom": "Guzet",
    "bas": 1103,
-   "haut": 2049
+   "haut": 2049,
+   "lat": 42.77,
+   "lon": 1.307
   },
   {
    "nom": "Le Mourtis",
    "bas": 1386,
-   "haut": 1795
+   "haut": 1795,
+   "lat": 42.907,
+   "lon": 0.771
   }
  ],
  "70": [
   {
    "nom": "Ax 3 Domaines",
    "bas": 1376,
-   "haut": 2345
+   "haut": 2345,
+   "lat": 42.677,
+   "lon": 1.802
   },
   {
    "nom": "Goulier",
    "bas": 1483,
-   "haut": 1825
+   "haut": 1825,
+   "lat": 42.736,
+   "lon": 1.518
   }
  ],
  "72": [
   {
    "nom": "Ascou",
    "bas": 1496,
-   "haut": 2064
+   "haut": 2064,
+   "lat": 42.727,
+   "lon": 1.965
   },
   {
    "nom": "Camurac",
    "bas": 1513,
-   "haut": 1776
+   "haut": 1776,
+   "lat": 42.774,
+   "lon": 1.923
   },
   {
    "nom": "Les Monts d'Olmes",
    "bas": 1405,
-   "haut": 1947
+   "haut": 1947,
+   "lat": 42.836,
+   "lon": 1.744
   },
   {
    "nom": "Mijanès-Donezan",
    "bas": 1535,
-   "haut": 2015
+   "haut": 2015,
+   "lat": 42.724,
+   "lon": 2.012
   }
  ],
  "73": [
   {
    "nom": "Font-Romeu - Pyrénées 2000",
    "bas": 1716,
-   "haut": 2215
+   "haut": 2215,
+   "lat": 42.531,
+   "lon": 2.036
   },
   {
    "nom": "Formiguères",
    "bas": 1738,
-   "haut": 2305
+   "haut": 2305,
+   "lat": 42.625,
+   "lon": 2.053
   },
   {
    "nom": "La Quillane",
    "bas": 1709,
-   "haut": 1806
+   "haut": 1806,
+   "lat": 42.54,
+   "lon": 2.108
   },
   {
    "nom": "Les Angles",
    "bas": 1635,
-   "haut": 2358
+   "haut": 2358,
+   "lat": 42.573,
+   "lon": 2.053
   },
   {
    "nom": "Porté-Puymorens",
    "bas": 1621,
-   "haut": 2474
+   "haut": 2474,
+   "lat": 42.551,
+   "lon": 1.801
   }
  ],
  "74": [
   {
    "nom": "Espace Cambre d'Aze",
    "bas": 1631,
-   "haut": 2377
+   "haut": 2377,
+   "lat": 42.473,
+   "lon": 2.114
   }
  ]
 }
