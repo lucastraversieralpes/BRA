@@ -30,6 +30,8 @@ const france = { h: Math.round((Y1 - Y0) * SC), d: fr.map(r => 'M' + r.map(q => 
 
 const slug = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z]+/g, '-');
 const stations = JSON.parse(await lire('donnees/stations.json'));
+const webcams = JSON.parse(await lire('donnees/webcams.json'));
+for (const s of Object.values(stations).flat()) if (webcams[s.nom]) s.webcams = webcams[s.nom];
 const geo = JSON.parse(await lire('donnees/massifs.geojson')).features;
 await rm(out, { recursive: true, force: true });
 await mkdir(new URL('pdf/', out), { recursive: true });

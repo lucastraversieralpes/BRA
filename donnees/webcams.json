@@ -1,0 +1,20 @@
+{
+  "La Clusaz": [["Espace nordique", "https://www.skaping.com/la-clusaz/espace-nordique"]],
+  "Le Grand-Bornand": [
+    ["Mont Lachat, 2100 m", "https://www.skaping.com/le-grand-bornand/mont-lachat"],
+    ["Le Maroly, 1750 m", "https://www.skaping.com/le-grand-bornand/terresrouges"],
+    ["La Taverne, 1550 m", "https://www.skaping.com/le-grand-bornand/taverne"],
+    ["Le Chinaillon, 1300 m", "https://www.skaping.com/le-grand-bornand/chinaillon"],
+    ["Le village, 1000 m", "https://www.skaping.com/le-grand-bornand/village"]
+  ],
+  "Chamrousse": [
+    ["La Croix, 2250 m", "https://www.skaping.com/chamrousse/la-croix"],
+    ["Les Crêtes, 2150 m", "https://www.skaping.com/chamrousse/les-cretes"],
+    ["Casserousse, 1870 m", "https://www.skaping.com/chamrousse/panorama-casserousse"],
+    ["Roche Béranger, 1750 m", "https://www.skaping.com/chamrousse/roche-beranger"]
+  ],
+  "Les 7 Laux": [
+    ["Le Pleynet, Oursière", "https://www.skaping.com/les7laux/pleynet/oursiere"],
+    ["Prapoutel, Bouquetins", "https://www.skaping.com/les7laux/prapoutel/sommetdesbouquetins"]
+  ]
+}

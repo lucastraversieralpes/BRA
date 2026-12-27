@@ -90,10 +90,10 @@ function comprendre(){$('main').innerHTML=$('guide').innerHTML;
   $('echelle').innerHTML=[5,4,3,2,1].map(n=>`<div class="niv"><div class="bd" style="background:${COUL[n]};color:${ENCRE[n]}">${picto(n,52)}<b>${NOMS[n]}</b></div><div><p><b>${ECH[n][0]}</b></p><p>${ECH[n][1]}</p></div></div>`).join('');
   $('situations').innerHTML=[1,2,3,4,5,6].map(n=>`<div class="si">${sat(n,56)}<div><h3>${SAT[n][0]}</h3><p>${SAT[n][1]}</p><p><b>${SAT[n][2]}</b></p></div></div>`).join('')}
 let zoneCam='alpes';
-const cam=s=>`<li><div class="im"><span>Emplacement de l'image</span></div><b>${esc(s.nom)}</b><span>${s.bas} à ${s.haut} m</span></li>`;
-function webcams(){$('main').innerHTML=`<div class="page"><h1>Webcams</h1><p class="chapo">Regardez l'enneigement et la visibilité dans les stations, massif par massif.</p>
+const cam=s=>`<li><b>${esc(s.nom)}</b><span>${s.bas} à ${s.haut} m</span>${s.webcams.map(([n,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join('')}</li>`;
+function webcams(){$('main').innerHTML=`<div class="page"><h1>Webcams</h1><p class="chapo">Regardez l'enneigement et la visibilité dans les stations, massif par massif. Chaque webcam s'ouvre dans un nouvel onglet, chez son diffuseur.</p>
 <div class="zones" role="group" aria-label="Choix des montagnes">${Object.entries(ZONES).map(([k,[n]])=>`<button data-w="${k}" aria-pressed="${k===zoneCam}"><b>${n}</b></button>`).join('')}</div>
-${D.massifs.filter(m=>m.carte===zoneCam&&m.stations.length).map(m=>`<section class="cams"><h2>${picto(niv(m),40)}${esc(m.nom)}<a href="#${slug(m.nom)}">Lire le bulletin</a></h2><ul>${m.stations.map(cam).join('')}</ul></section>`).join('')}
+${D.massifs.filter(m=>m.carte===zoneCam&&m.stations.some(s=>s.webcams)).map(m=>`<section class="cams"><h2>${picto(niv(m),40)}${esc(m.nom)}<a href="#${slug(m.nom)}">Lire le bulletin</a></h2><ul>${m.stations.filter(s=>s.webcams).map(cam).join('')}</ul></section>`).join('')}
 <p class="note">Une webcam ne montre pas le risque d'avalanche : lisez toujours le bulletin du massif.</p></div>`;
   document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{zoneCam=b.dataset.w;webcams();document.querySelector(`[data-w="${zoneCam}"]`).focus()})}
 const ST=D.massifs.flatMap(m=>m.stations.map(s=>({t:`${s.nom} (${m.nom})`,m})));
